@@ -26,6 +26,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 76px;
+}
+
 body {
   background-color: var(--casino-bg);
   background-image:
@@ -189,9 +193,173 @@ body {
 /* Hero Carousel */
 .hero-slide {
   position: relative;
+  overflow: hidden;
+  background-color: #0b0f1b;
+}
+
+.hero-carousel .carousel-item {
+  backface-visibility: hidden;
+}
+
+.hero-parallax-bg {
+  position: absolute;
+  inset: -16% 0;
   background-size: cover;
   background-position: center;
-  background-color: #0b0f1b;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0) scale(1.08);
+  pointer-events: none;
+}
+
+/* Full-Width Luxury Parallax Showcase Banners */
+.parallax-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  background-color: #070a12;
+}
+
+.parallax-bg {
+  position: absolute;
+  inset: -22% 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.08);
+  pointer-events: none;
+}
+
+.parallax-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 20, 0.86) 0%,
+    rgba(8, 11, 20, 0.62) 50%,
+    rgba(8, 11, 20, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.parallax-overlay-gold {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 20, 0.92) 0%,
+    rgba(22, 16, 8, 0.72) 55%,
+    rgba(8, 11, 20, 0.86) 100%
+  );
+}
+
+.parallax-glass-card {
+  background: rgba(11, 16, 30, 0.66);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Floating Ambient Casino Ornaments (Multi-layer Depth Parallax) */
+.parallax-ornament {
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  line-height: 1;
+  color: rgba(212, 175, 55, 0.08);
+  text-shadow: 0 0 36px rgba(212, 175, 55, 0.14);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+.ornament-left {
+  top: 12%;
+  left: 4%;
+}
+
+.ornament-right {
+  bottom: 8%;
+  right: 5%;
+}
+
+.ornament-promo-left {
+  top: 10%;
+  left: -1%;
+}
+
+.ornament-promo-right {
+  bottom: 4%;
+  right: 1%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax-bg,
+  .parallax-bg,
+  .parallax-ornament,
+  [data-parallax-float] {
+    transform: none !important;
+    will-change: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Scroll Reveal Entrance Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Playroom Game Context Banner */
+.playroom-game-strip {
+  background: rgba(8, 11, 20, 0.72);
+  border: 1px solid var(--casino-gold-border);
+}
+
+.playroom-thumb {
+  width: 86px;
+  height: 50px;
+  object-fit: cover;
+  border: 1px solid var(--casino-gold-border);
+}
+
+/* Floating Back-to-Top Button & Toast Offset */
+.btn-back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1030;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.btn-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast-container-casino {
+  bottom: 74px;
 }
 
 .hero-overlay {

@@ -18,7 +18,7 @@
   <!-- Custom Luxury Casino Theme -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="top">
+<body id="top" data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-root-margin="0px 0px -40%">
 
   <!-- 1. Top Dismissible Alert (18+ & Educational Disclaimer) -->
   <div class="alert alert-casino-banner alert-dismissible fade show rounded-0 mb-0 py-2 border-0 border-bottom border-gold-subtle" role="alert">
@@ -132,11 +132,12 @@
       <div class="carousel-inner">
         <!-- Slide 1 -->
         <div class="carousel-item active">
-          <div class="hero-slide" style="background-image: url('assets/images/hero-welcome.jpg');">
+          <div class="hero-slide">
+            <div class="hero-parallax-bg" data-parallax-bg="0.32" style="background-image: url('assets/images/hero-welcome.jpg');"></div>
             <div class="hero-overlay"></div>
             <div class="container position-relative z-1 py-5">
               <div class="row align-items-center min-hero-height">
-                <div class="col-lg-7">
+                <div class="col-lg-7" data-parallax-float="-0.08">
                   <span class="badge badge-gold-soft px-3 py-2 mb-3 rounded-pill">
                     <i class="bi bi-stars me-1"></i> 新會員尊榮迎新禮遇
                   </span>
@@ -163,11 +164,12 @@
 
         <!-- Slide 2 -->
         <div class="carousel-item">
-          <div class="hero-slide" style="background-image: url('assets/images/game-baccarat.jpg');">
+          <div class="hero-slide">
+            <div class="hero-parallax-bg" data-parallax-bg="0.32" style="background-image: url('assets/images/game-baccarat.jpg');"></div>
             <div class="hero-overlay"></div>
             <div class="container position-relative z-1 py-5">
               <div class="row align-items-center min-hero-height">
-                <div class="col-lg-7">
+                <div class="col-lg-7" data-parallax-float="-0.08">
                   <span class="badge text-bg-danger px-3 py-2 mb-3 rounded-pill">
                     <i class="bi bi-broadcast me-1"></i> LIVE 4K 真人荷官廳
                   </span>
@@ -194,11 +196,12 @@
 
         <!-- Slide 3 -->
         <div class="carousel-item">
-          <div class="hero-slide" style="background-image: url('assets/images/game-zeus-jackpot.jpg');">
+          <div class="hero-slide">
+            <div class="hero-parallax-bg" data-parallax-bg="0.32" style="background-image: url('assets/images/game-zeus-jackpot.jpg');"></div>
             <div class="hero-overlay"></div>
             <div class="container position-relative z-1 py-5">
               <div class="row align-items-center min-hero-height">
-                <div class="col-lg-7">
+                <div class="col-lg-7" data-parallax-float="-0.08">
                   <span class="badge text-bg-warning text-dark px-3 py-2 mb-3 rounded-pill fw-bold">
                     <i class="bi bi-lightning-charge-fill me-1"></i> PROGRESSIVE JACKPOT
                   </span>
@@ -239,7 +242,7 @@
       <div class="container">
         <div class="row g-3 align-items-center text-center text-md-start">
           <div class="col-12 col-md-4">
-            <div class="jackpot-box p-3 rounded-3">
+            <div class="jackpot-box p-3 rounded-3 reveal">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <span class="badge bg-gold text-dark fw-bold">GRAND JACKPOT</span>
                 <span class="small text-success"><i class="bi bi-circle-fill me-1" style="font-size:0.55rem;"></i>即時累積中</span>
@@ -251,7 +254,7 @@
             </div>
           </div>
           <div class="col-6 col-md-4">
-            <div class="jackpot-box p-3 rounded-3">
+            <div class="jackpot-box p-3 rounded-3 reveal">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <span class="badge text-bg-danger">MAJOR</span>
                 <span class="small text-secondary d-none d-sm-inline">超級彩金</span>
@@ -261,7 +264,7 @@
             </div>
           </div>
           <div class="col-6 col-md-4">
-            <div class="jackpot-box p-3 rounded-3">
+            <div class="jackpot-box p-3 rounded-3 reveal">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <span class="badge text-bg-info text-dark">MINI</span>
                 <span class="small text-secondary d-none d-sm-inline">幸運彩金</span>
@@ -351,6 +354,39 @@
       </div>
     </section>
 
+    <!-- Parallax Showcase Banner 1: Monte Carlo Live Salon -->
+    <section class="parallax-banner border-top border-bottom border-gold-subtle" aria-label="蒙地卡羅真人廳視差展示">
+      <div class="parallax-bg" data-parallax-bg="0.28" style="background-image: url('assets/images/game-roulette.jpg');"></div>
+      <div class="parallax-overlay"></div>
+      <span class="parallax-ornament ornament-left" data-parallax-float="0.22" aria-hidden="true">♠</span>
+      <span class="parallax-ornament ornament-right" data-parallax-float="-0.2" aria-hidden="true">♦</span>
+      <div class="container position-relative z-1 py-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="parallax-glass-card text-center p-4 p-md-5 rounded-4" data-parallax-float="-0.06">
+              <span class="badge text-bg-danger rounded-pill px-3 py-2 mb-3">
+                <i class="bi bi-broadcast me-1"></i> MONTE CARLO LIVE SALON
+              </span>
+              <h2 class="display-6 fw-bold mb-3">
+                身歷其境的 <span class="text-gold-gradient font-display">VIP</span> 豪華賭桌體驗
+              </h2>
+              <p class="text-light-emphasis mx-auto mb-4" style="max-width: 620px;">
+                從歐式紅黑幸運輪盤到尊榮百家樂，體驗細膩流暢的視差景深與極致操作手感，立即進入虛擬試玩室挑戰 14 倍幸運綠 0！
+              </p>
+              <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button type="button" class="btn btn-gold btn-lg px-4 fw-bold shadow-gold" id="parallaxRouletteBtn">
+                  <i class="bi bi-record-circle-fill me-2"></i>立即試玩幸運輪盤
+                </button>
+                <a href="#winners" class="btn btn-outline-light btn-lg px-4">
+                  查看即時派彩榜
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Live Winners Table (Responsive Table + Badges) -->
     <section id="winners" class="py-5 bg-section-alt border-top border-bottom border-gold-subtle">
       <div class="container">
@@ -365,7 +401,7 @@
           </button>
         </div>
 
-        <div class="card card-casino overflow-hidden">
+        <div class="card card-casino overflow-hidden reveal">
           <div class="table-responsive">
             <table class="table table-dark table-hover table-striped align-middle mb-0">
               <thead>
@@ -386,8 +422,10 @@
     </section>
 
     <!-- 7. Promotions Section (Cards + Detail Modal + Copy Promo Code Toast) -->
-    <section id="promotions" class="py-5">
-      <div class="container">
+    <section id="promotions" class="py-5 position-relative overflow-hidden">
+      <span class="parallax-ornament ornament-promo-left" data-parallax-float="0.18" aria-hidden="true">♣</span>
+      <span class="parallax-ornament ornament-promo-right" data-parallax-float="-0.16" aria-hidden="true">♥</span>
+      <div class="container position-relative z-1">
         <div class="text-center mb-5">
           <span class="badge badge-gold-soft px-3 py-2 rounded-pill mb-2">EXCLUSIVE OFFERS</span>
           <h2 class="fw-bold">尊榮優惠與體驗活動</h2>
@@ -397,7 +435,7 @@
         <div class="row g-4">
           <!-- Promo 1 -->
           <div class="col-12 col-md-6 col-lg-4">
-            <div class="card card-casino h-100 promo-card">
+            <div class="card card-casino h-100 promo-card reveal">
               <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                   <span class="promo-icon rounded-3"><i class="bi bi-gift-fill"></i></span>
@@ -426,7 +464,7 @@
 
           <!-- Promo 2 -->
           <div class="col-12 col-md-6 col-lg-4">
-            <div class="card card-casino h-100 promo-card">
+            <div class="card card-casino h-100 promo-card reveal">
               <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                   <span class="promo-icon rounded-3"><i class="bi bi-calendar-check-fill"></i></span>
@@ -455,7 +493,7 @@
 
           <!-- Promo 3 -->
           <div class="col-12 col-md-12 col-lg-4">
-            <div class="card card-casino h-100 promo-card">
+            <div class="card card-casino h-100 promo-card reveal">
               <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                   <span class="promo-icon rounded-3"><i class="bi bi-gem"></i></span>
@@ -485,6 +523,40 @@
       </div>
     </section>
 
+    <!-- Parallax Showcase Banner 2: Royal Crown Jackpot & VIP -->
+    <section class="parallax-banner border-top border-gold-subtle" aria-label="皇家皇冠彩金與黑卡視差展示">
+      <div class="parallax-bg" data-parallax-bg="0.3" style="background-image: url('assets/images/game-royal-slot.jpg');"></div>
+      <div class="parallax-overlay parallax-overlay-gold"></div>
+      <span class="parallax-ornament ornament-left" data-parallax-float="-0.18" aria-hidden="true">♛</span>
+      <span class="parallax-ornament ornament-right" data-parallax-float="0.22" aria-hidden="true">✦</span>
+      <div class="container position-relative z-1 py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7" data-parallax-float="-0.05">
+            <span class="badge badge-gold-soft rounded-pill px-3 py-2 mb-3">
+              <i class="bi bi-gem me-1"></i> ROYAL BLACK EXPERIENCE
+            </span>
+            <h2 class="display-6 fw-bold mb-3">
+              旋轉黃金皇冠滾輪，<br>
+              <span class="text-gold-gradient">解鎖最高 25 倍派彩與黑卡榮耀</span>
+            </h2>
+            <p class="text-light-emphasis mb-0">
+              每一次虛擬籌碼投注都會即時累積 VIP 經驗值，隨時可開啟右側錢包領取免費補血籌碼，零門檻暢玩全館體驗。
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-3">
+              <button type="button" class="btn btn-gold btn-lg px-4 fw-bold shadow-gold" id="parallaxSlotBtn">
+                <i class="bi bi-7-square-fill me-2"></i>開啟拉霸機試玩
+              </button>
+              <button type="button" class="btn btn-outline-gold btn-lg px-4" data-bs-toggle="offcanvas" data-bs-target="#walletOffcanvas">
+                <i class="bi bi-wallet2 me-2"></i>打開虛擬錢包
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. VIP Club Section (Progress Bar + Cards + Popovers) -->
     <section id="vip" class="py-5 bg-section-alt border-top border-bottom border-gold-subtle">
       <div class="container">
@@ -504,7 +576,7 @@
             </button>
           </div>
           <div class="col-lg-7">
-            <div class="card card-casino p-4">
+            <div class="card card-casino p-4 reveal">
               <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                 <div>
                   <span class="text-secondary small d-block">目前您的會員階級</span>
@@ -575,7 +647,7 @@
               <p class="text-secondary">了解虛擬籌碼運作方式、RNG 亂數模擬與 Bootstrap 5 前端架構設計。</p>
             </div>
 
-            <div class="accordion accordion-casino" id="casinoFaqAccordion">
+            <div class="accordion accordion-casino reveal" id="casinoFaqAccordion">
               <div class="accordion-item">
                 <h3 class="accordion-header">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
@@ -772,18 +844,33 @@
   <div class="modal fade" id="gamePlayModal" tabindex="-1" aria-labelledby="gamePlayModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content modal-casino">
-        <div class="modal-header border-gold-subtle">
+        <div class="modal-header border-gold-subtle flex-wrap gap-2">
           <div>
             <span class="badge bg-gold text-dark me-2">VIRTUAL DEMO</span>
             <h5 class="modal-title d-inline fw-bold text-gold" id="gamePlayModalLabel">皇家互動試玩室</h5>
           </div>
-          <div class="d-flex align-items-center gap-3 ms-auto">
-            <span class="small text-secondary">目前餘額：<strong class="text-warning tabular-nums fs-6" id="modalBalance">10,000</strong></span>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" class="btn btn-sm btn-outline-gold rounded-pill px-2 py-1" id="soundToggleBtn" title="切換模擬音效" aria-label="切換模擬音效">
+              <i class="bi bi-volume-up-fill" id="soundToggleIcon"></i>
+            </button>
+            <span class="small text-secondary ms-1">餘額：<strong class="text-warning tabular-nums fs-6" id="modalBalance">10,000</strong></span>
+            <button type="button" class="btn-close btn-close-white ms-1" data-bs-dismiss="modal" aria-label="關閉"></button>
           </div>
         </div>
 
         <div class="modal-body p-4">
+          <!-- Selected Game Context Strip -->
+          <div class="playroom-game-strip d-flex align-items-center gap-3 p-2 pe-3 rounded-3 mb-3" id="playroomGameInfo">
+            <img src="assets/images/game-royal-slot.jpg" alt="遊戲封面" class="playroom-thumb rounded-2 flex-shrink-0" id="playroomGameImg">
+            <div class="min-w-0 flex-grow-1">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <strong class="text-light small text-truncate" id="playroomGameTitle">皇家黃金拉霸</strong>
+                <span class="badge badge-gold-soft" id="playroomGameCategory" style="font-size: 0.68rem;">電子老虎機</span>
+                <span class="badge bg-dark border border-secondary text-success" id="playroomGameRtp" style="font-size: 0.68rem;">RTP 97.8%</span>
+              </div>
+              <p class="small text-secondary mb-0 text-truncate" id="playroomGameDesc">經典三軸皇冠連線，最高 25 倍派彩模擬體驗。</p>
+            </div>
+          </div>
           <!-- Mode Tabs inside Play Modal -->
           <ul class="nav nav-pills nav-pills-casino nav-fill mb-4" id="miniGameTabs" role="tablist">
             <li class="nav-item" role="presentation">
@@ -977,12 +1064,18 @@
     </div>
   </div>
 
-  <!-- Toast Container (Fixed Bottom Right) -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3" id="toastContainer"></div>
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="btn btn-gold btn-back-to-top rounded-circle shadow-gold" id="floatingTopBtn" aria-label="回到頁面頂部" title="回到頂部">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <!-- Toast Container (Fixed Bottom Right, above Back-to-Top) -->
+  <div class="toast-container toast-container-casino position-fixed end-0 p-3 z-3" id="toastContainer"></div>
 
   <!-- Bootstrap 5.3.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <!-- App Script -->
+  <!-- Static Data & App Script -->
+  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

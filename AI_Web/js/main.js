@@ -1,192 +1,47 @@
 /* ==========================================================================
    ROYAL CROWN 皇家皇冠娛樂城 - Interactive Front-End Logic (Bootstrap 5.3)
+   Depends on: js/data.js (window.CASINO_DATA)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  /* ---------------------- 1. Static Game Catalog (12 Games) ---------------------- */
-  const GAMES = [
-    {
-      id: 'royal-slot',
-      title: '皇家黃金拉霸',
-      enTitle: 'Royal Crown 777',
-      category: 'slots',
-      categoryLabel: '電子老虎機',
-      rtp: '97.8%',
-      players: 842,
-      badge: { text: 'JACKPOT', cls: 'text-bg-warning text-dark' },
-      mode: 'slot',
-      image: 'assets/images/game-royal-slot.jpg',
-      desc: '經典三軸皇冠連線，最高 25 倍派彩模擬體驗。'
-    },
-    {
-      id: 'pharaoh-treasure',
-      title: '埃及法老寶藏',
-      enTitle: 'Pharaoh Gold',
-      category: 'slots',
-      categoryLabel: '電子老虎機',
-      rtp: '96.9%',
-      players: 615,
-      badge: { text: 'HOT', cls: 'text-bg-danger' },
-      mode: 'slot',
-      image: 'assets/images/game-pharaoh.jpg',
-      desc: '探索黃金金字塔神殿，解鎖神祕聖甲蟲連環大獎。'
-    },
-    {
-      id: 'zeus-jackpot',
-      title: '奧林匹斯雷神彩金',
-      enTitle: 'Zeus Lightning',
-      category: 'slots',
-      categoryLabel: '電子老虎機',
-      rtp: '97.4%',
-      players: 528,
-      badge: { text: 'NEW', cls: 'text-bg-info text-dark' },
-      mode: 'slot',
-      image: 'assets/images/game-zeus-jackpot.jpg',
-      desc: '雷霆倍數隨機降臨，感受高波動彩池的震撼節奏。'
-    },
-    {
-      id: 'neon-777',
-      title: '拉斯維加斯霓虹 777',
-      enTitle: 'Vegas Neon 777',
-      category: 'slots',
-      categoryLabel: '電子老虎機',
-      rtp: '96.5%',
-      players: 419,
-      badge: { text: 'HOT', cls: 'text-bg-danger' },
-      mode: 'slot',
-      image: 'assets/images/game-neon-777.jpg',
-      desc: '復古霓虹水果與鑽石符號，流暢節奏適合快速試玩。'
-    },
-    {
-      id: 'vip-baccarat',
-      title: '尊榮真人百家樂',
-      enTitle: 'VIP Live Baccarat',
-      category: 'live',
-      categoryLabel: '真人荷官',
-      rtp: '98.9%',
-      players: 936,
-      badge: { text: 'LIVE', cls: 'text-bg-danger' },
-      mode: 'roulette',
-      image: 'assets/images/game-baccarat.jpg',
-      desc: '蒙地卡羅祖母綠賭桌氛圍，體驗極速開牌與高勝率模擬。'
-    },
-    {
-      id: 'european-roulette',
-      title: '歐洲幸運輪盤',
-      enTitle: 'European Roulette',
-      category: 'live',
-      categoryLabel: '真人荷官',
-      rtp: '97.3%',
-      players: 704,
-      badge: { text: 'LIVE', cls: 'text-bg-danger' },
-      mode: 'roulette',
-      image: 'assets/images/game-roulette.jpg',
-      desc: '單零歐式轉盤，紅黑雙倍與幸運綠 0 高達 14 倍即時試玩！'
-    },
-    {
-      id: 'dragon-tiger',
-      title: '極速龍虎鬥',
-      enTitle: 'Speed Dragon Tiger',
-      category: 'live',
-      categoryLabel: '真人荷官',
-      rtp: '96.7%',
-      players: 488,
-      badge: { text: 'LIVE', cls: 'text-bg-danger' },
-      mode: 'roulette',
-      image: 'assets/images/game-dragon-tiger.jpg',
-      desc: '一牌定勝負的超快節奏，東方神獸視覺對決。'
-    },
-    {
-      id: 'vegas-blackjack',
-      title: '拉斯維加斯 21 點',
-      enTitle: 'Royal Blackjack',
-      category: 'table',
-      categoryLabel: '桌面撲克',
-      rtp: '99.2%',
-      players: 562,
-      badge: { text: 'TOP RTP', cls: 'text-bg-success' },
-      mode: 'roulette',
-      image: 'assets/images/game-blackjack.svg',
-      desc: '經典策略紙牌對決，追求最接近 21 點的完美手牌。'
-    },
-    {
-      id: 'texas-holdem',
-      title: '德州撲克冠軍賽',
-      enTitle: 'Texas Hold’em Pro',
-      category: 'table',
-      categoryLabel: '桌面撲克',
-      rtp: '98.1%',
-      players: 631,
-      badge: { text: 'HOT', cls: 'text-bg-danger' },
-      mode: 'roulette',
-      image: 'assets/images/game-poker.jpg',
-      desc: '心理博弈與皇家同花順榮耀，高手齊聚虛擬牌桌。'
-    },
-    {
-      id: 'royal-sicbo',
-      title: '皇家水晶骰寶',
-      enTitle: 'Crystal Sic Bo',
-      category: 'table',
-      categoryLabel: '桌面撲克',
-      rtp: '97.2%',
-      players: 376,
-      badge: { text: 'NEW', cls: 'text-bg-info text-dark' },
-      mode: 'roulette',
-      image: 'assets/images/game-sicbo.jpg',
-      desc: '紅寶石三骰清脆落盤，大小單雙多元倍率體驗。'
-    },
-    {
-      id: 'premier-football',
-      title: '冠軍聯賽虛擬體育',
-      enTitle: 'Virtual Champions',
-      category: 'sports',
-      categoryLabel: '體育電競',
-      rtp: '95.8%',
-      players: 492,
-      badge: { text: 'LIVE', cls: 'text-bg-success' },
-      mode: 'roulette',
-      image: 'assets/images/game-football.jpg',
-      desc: '全天候開賽的虛擬綠茵焦點賽事，即時賠率模擬。'
-    },
-    {
-      id: 'cyber-esports',
-      title: '星際電競對決',
-      enTitle: 'Cyber Esports Arena',
-      category: 'sports',
-      categoryLabel: '體育電競',
-      rtp: '96.1%',
-      players: 358,
-      badge: { text: 'NEW', cls: 'text-bg-info text-dark' },
-      mode: 'slot',
-      image: 'assets/images/game-esports.jpg',
-      desc: '賽博龐克電競賽事預測展示，結合酷炫視覺體驗。'
-    }
-  ];
+  const DATA = window.CASINO_DATA;
+  if (!DATA) {
+    console.error('CASINO_DATA is missing. Make sure js/data.js is loaded before js/main.js.');
+    return;
+  }
 
-  const PROMO_CODES = {
-    ROYAL2026: { amount: 5000, xp: 500, label: '迎新雙倍體驗金' },
-    DAILY2000: { amount: 2000, xp: 200, label: '每日皇家簽到補血包' },
-    VIP8888: { amount: 8888, xp: 888, label: '週末尊爵 VIP 返水禮' }
-  };
+  const {
+    ITEMS_PER_PAGE,
+    STORAGE_KEY,
+    GAMES,
+    PROMO_CODES,
+    VIP_TIERS,
+    SAMPLE_PLAYERS,
+    INITIAL_WINNERS,
+    SLOT_SYMBOLS
+  } = DATA;
+  const RED_NUMBERS = new Set(DATA.RED_NUMBERS);
 
-  const VIP_TIERS = [
-    { name: '青銅會員 (Bronze)', short: '青銅會員', minXp: 0, nextXp: 2000, nextName: '白銀會員', rebate: '0.5%' },
-    { name: '白銀會員 (Silver)', short: '白銀會員', minXp: 2000, nextXp: 6000, nextName: '黃金會員', rebate: '0.8%' },
-    { name: '黃金會員 (Gold)', short: '黃金會員', minXp: 6000, nextXp: 15000, nextName: '鑽石貴賓', rebate: '1.2%' },
-    { name: '鑽石貴賓 (Diamond)', short: '鑽石貴賓', minXp: 15000, nextXp: 30000, nextName: '皇家黑卡', rebate: '1.8%' },
-    { name: '皇家黑卡 (Royal Black)', short: '皇家黑卡', minXp: 30000, nextXp: 30000, nextName: '已達最高尊榮等級', rebate: '2.5%' }
-  ];
+  /* ---------------------- 1. Security & Formatting Helpers ---------------------- */
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-  const STORAGE_KEY = 'royal_crown_casino_state_v1';
-  const ITEMS_PER_PAGE = 8;
+  const fmt = (n) => Number(n).toLocaleString('zh-TW');
 
   /* ---------------------- 2. Persistent State ---------------------- */
   const defaultState = {
     balance: 10000,
     xp: 450,
     user: null,
+    soundEnabled: true,
     redeemedCodes: [],
     history: []
   };
@@ -199,6 +54,7 @@
       return {
         ...defaultState,
         ...parsed,
+        soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
         redeemedCodes: Array.isArray(parsed.redeemedCodes) ? parsed.redeemedCodes : [],
         history: Array.isArray(parsed.history) ? parsed.history : []
       };
@@ -211,7 +67,7 @@
   let currentCategory = 'all';
   let currentSearch = '';
   let currentPage = 1;
-  let activeGameTitle = '皇家黃金拉霸';
+  let activeGame = GAMES[0];
   let isSpinning = false;
   let activeTooltips = [];
 
@@ -223,10 +79,72 @@
     }
   }
 
-  const fmt = (n) => Number(n).toLocaleString('zh-TW');
+  /* ---------------------- 3. Lightweight Web Audio Synth ---------------------- */
+  const CasinoAudio = (() => {
+    let ctx = null;
 
-  /* ---------------------- 3. Toast Helper (Bootstrap Toast) ---------------------- */
-  function showToast(title, message, variant = 'gold') {
+    function getCtx() {
+      if (!state.soundEnabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.06, delay = 0) {
+      const audio = getCtx();
+      if (!audio) return;
+      try {
+        const now = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {
+        // Ignore audio errors if browser blocks autoplay
+      }
+    }
+
+    return {
+      tick: () => playTone(520 + Math.random() * 140, 0.045, 'triangle', 0.03),
+      coin: () => {
+        playTone(987.77, 0.11, 'sine', 0.06, 0);
+        playTone(1318.51, 0.18, 'sine', 0.06, 0.08);
+      },
+      win: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          playTone(freq, 0.22, 'triangle', 0.075, i * 0.085);
+        });
+      },
+      lose: () => {
+        playTone(220, 0.14, 'sine', 0.045, 0);
+        playTone(165, 0.2, 'sine', 0.04, 0.1);
+      }
+    };
+  })();
+
+  function syncSoundButton() {
+    const icon = document.getElementById('soundToggleIcon');
+    const btn = document.getElementById('soundToggleBtn');
+    if (icon) {
+      icon.className = state.soundEnabled ? 'bi bi-volume-up-fill' : 'bi bi-volume-mute-fill text-secondary';
+    }
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(state.soundEnabled));
+      btn.title = state.soundEnabled ? '模擬音效：開啟（點擊靜音）' : '模擬音效：已靜音（點擊開啟）';
+    }
+  }
+
+  /* ---------------------- 4. Toast Helper (Bootstrap Toast) ---------------------- */
+  function showToast(title, messageHtml, variant = 'gold') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
 
@@ -246,11 +164,11 @@
     toastEl.innerHTML = `
       <div class="toast-header bg-black bg-opacity-50 border-bottom border-gold-subtle text-light">
         <i class="bi ${iconMap[variant] || iconMap.gold} me-2"></i>
-        <strong class="me-auto text-gold">${title}</strong>
+        <strong class="me-auto text-gold">${escapeHtml(title)}</strong>
         <small class="text-secondary">剛剛</small>
         <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="關閉"></button>
       </div>
-      <div class="toast-body small">${message}</div>
+      <div class="toast-body small">${messageHtml}</div>
     `;
 
     container.appendChild(toastEl);
@@ -259,7 +177,7 @@
     toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
   }
 
-  /* ---------------------- 4. UI Sync (Wallet, VIP, Auth) ---------------------- */
+  /* ---------------------- 5. UI Sync (Wallet, VIP, Auth) ---------------------- */
   function getVipInfo(xp) {
     let tier = VIP_TIERS[0];
     for (const t of VIP_TIERS) {
@@ -280,14 +198,12 @@
   }
 
   function syncUI() {
-    // Balances
     const balStr = fmt(state.balance);
     ['navBalance', 'walletBalance', 'modalBalance'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.textContent = balStr;
     });
 
-    // VIP Info
     const { tier, pct } = getVipInfo(state.xp);
     const setText = (id, val) => {
       const el = document.getElementById(id);
@@ -311,7 +227,6 @@
     const walletBar = document.getElementById('walletVipBar');
     if (walletBar) walletBar.style.width = `${pct}%`;
 
-    // Auth Controls
     const guestEl = document.getElementById('guestAuthControls');
     const memberEl = document.getElementById('memberAuthControls');
     if (state.user) {
@@ -323,7 +238,6 @@
       memberEl?.classList.add('d-none');
     }
 
-    // History List in Offcanvas
     const historyList = document.getElementById('walletHistoryList');
     const historyCountBadge = document.getElementById('historyCountBadge');
     if (historyCountBadge) historyCountBadge.textContent = `${state.history.length} 筆`;
@@ -342,8 +256,8 @@
             return `
               <li class="list-group-item bg-transparent border-secondary-subtle d-flex justify-content-between align-items-center px-1 py-2">
                 <div>
-                  <div class="text-light">${item.action}</div>
-                  <small class="text-secondary">${item.time}</small>
+                  <div class="text-light">${escapeHtml(item.action)}</div>
+                  <small class="text-secondary">${escapeHtml(item.time)}</small>
                 </div>
                 <span class="fw-bold tabular-nums ${colorCls}">${sign}${fmt(item.delta)}</span>
               </li>`;
@@ -352,10 +266,11 @@
       }
     }
 
+    syncSoundButton();
     saveState();
   }
 
-  /* ---------------------- 5. Game Lobby Render, Filter & Pagination ---------------------- */
+  /* ---------------------- 6. Game Lobby Render, Filter & Pagination ---------------------- */
   function disposeDynamicTooltips() {
     activeTooltips.forEach((t) => t.dispose());
     activeTooltips = [];
@@ -401,13 +316,13 @@
         <div class="card card-casino game-card h-100">
           <div class="game-card-img-wrap">
             <div class="game-card-badges">
-              <span class="badge ${g.badge.cls} rounded-pill fw-bold shadow-sm">${g.badge.text}</span>
+              <span class="badge ${g.badge.cls} rounded-pill fw-bold shadow-sm">${escapeHtml(g.badge.text)}</span>
               <span class="badge bg-dark bg-opacity-75 text-light rounded-pill">
                 <i class="bi bi-people-fill text-gold me-1"></i>${g.players}
               </span>
             </div>
             <div class="ratio ratio-16x9">
-              <img src="${g.image}" alt="${g.title}" loading="lazy">
+              <img src="${g.image}" alt="${escapeHtml(g.title)}" loading="lazy">
             </div>
             <div class="game-play-overlay">
               <button type="button" class="btn btn-gold btn-sm rounded-pill px-4 fw-bold launch-game-btn" data-game-id="${g.id}">
@@ -417,16 +332,16 @@
           </div>
           <div class="card-body d-flex flex-column p-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
-              <span class="small text-gold">${g.categoryLabel}</span>
+              <span class="small text-gold">${escapeHtml(g.categoryLabel)}</span>
               <span class="small text-secondary"
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"
                 data-bs-title="模擬理論返還率 (Return To Player)：長期統計返還給玩家的虛擬籌碼比例">
-                RTP ${g.rtp} <i class="bi bi-info-circle"></i>
+                RTP ${escapeHtml(g.rtp)} <i class="bi bi-info-circle"></i>
               </span>
             </div>
-            <h5 class="card-title fw-bold mb-1 fs-6">${g.title}</h5>
-            <p class="card-text small text-secondary mb-3 flex-grow-1">${g.desc}</p>
+            <h5 class="card-title fw-bold mb-1 fs-6">${escapeHtml(g.title)}</h5>
+            <p class="card-text small text-secondary mb-3 flex-grow-1">${escapeHtml(g.desc)}</p>
             <button type="button" class="btn btn-outline-gold btn-sm w-100 fw-bold launch-game-btn" data-game-id="${g.id}">
               <i class="bi bi-joystick me-1"></i>進入試玩室
             </button>
@@ -436,12 +351,10 @@
       )
       .join('');
 
-    // Re-initialize tooltips on newly rendered cards
     grid.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
       activeTooltips.push(new bootstrap.Tooltip(el));
     });
 
-    // Render Pagination
     if (paginationEl) {
       if (totalPages <= 1) {
         paginationEl.innerHTML = '';
@@ -485,21 +398,12 @@
     renderGames();
   }
 
-  /* ---------------------- 6. Live Jackpot & Winners Table ---------------------- */
+  /* ---------------------- 7. Live Jackpot & Winners Table ---------------------- */
   let grandPool = 18452960;
   let majorPool = 2684120;
   let miniPool = 394550;
   let payoutCount = 1294;
-
-  const SAMPLE_PLAYERS = ['Alex***88', 'Gold***King', 'Luna***777', 'Kevin***TW', 'Crown***99', 'Ruby***Star', 'Max***Win', 'Chloe***VIP'];
-  const winnersFeed = [
-    { player: 'Crown***99', game: '皇家黃金拉霸', bet: 1000, multi: '25.0x', payout: 25000, time: '10:24:18' },
-    { player: 'Luna***777', game: '歐洲幸運輪盤', bet: 500, multi: '14.0x', payout: 7000, time: '10:23:45' },
-    { player: 'Gold***King', game: '埃及法老寶藏', bet: 1000, multi: '15.0x', payout: 15000, time: '10:22:09' },
-    { player: 'Kevin***TW', game: '尊榮真人百家樂', bet: 2000, multi: '2.0x', payout: 4000, time: '10:20:51' },
-    { player: 'Ruby***Star', game: '奧林匹斯雷神彩金', bet: 500, multi: '10.0x', payout: 5000, time: '10:19:14' },
-    { player: 'Max***Win', game: '德州撲克冠軍賽', bet: 1500, multi: '4.5x', payout: 6750, time: '10:17:32' }
-  ];
+  const winnersFeed = INITIAL_WINNERS.map((row) => ({ ...row }));
 
   function renderWinnersTable(highlightFirst = false) {
     const tbody = document.getElementById('winnersTableBody');
@@ -512,13 +416,13 @@
         return `
           <tr class="${rowCls}">
             <td class="ps-4 fw-semibold">
-              <i class="bi bi-person-badge text-gold me-2"></i>${row.player}
+              <i class="bi bi-person-badge text-gold me-2"></i>${escapeHtml(row.player)}
             </td>
-            <td>${row.game}</td>
+            <td>${escapeHtml(row.game)}</td>
             <td class="text-end tabular-nums text-secondary">${fmt(row.bet)}</td>
-            <td class="text-center"><span class="badge ${badgeCls} rounded-pill">${row.multi}</span></td>
+            <td class="text-center"><span class="badge ${badgeCls} rounded-pill">${escapeHtml(row.multi)}</span></td>
             <td class="text-end tabular-nums fw-bold text-success">+${fmt(row.payout)}</td>
-            <td class="text-end pe-4 small text-secondary tabular-nums">${row.time}</td>
+            <td class="text-end pe-4 small text-secondary tabular-nums">${escapeHtml(row.time)}</td>
           </tr>`;
       })
       .join('');
@@ -563,15 +467,34 @@
     }, 9000);
   }
 
-  /* ---------------------- 7. Mini-Game Playroom (Slot + Roulette) ---------------------- */
-  const SLOT_SYMBOLS = ['👑', '💎', '7️⃣', '🍒', '🍀', '🔔'];
+  /* ---------------------- 8. Mini-Game Playroom (Slot + Roulette) ---------------------- */
+  function openPlayroom(gameOrId, forcedMode) {
+    const found =
+      typeof gameOrId === 'string'
+        ? GAMES.find((g) => g.id === gameOrId || g.title === gameOrId) || GAMES[0]
+        : gameOrId || GAMES[0];
 
-  function openPlayroom(gameTitle = '皇家黃金拉霸', mode = 'slot') {
-    activeGameTitle = gameTitle;
+    activeGame = found;
+    const mode = forcedMode || found.mode || 'slot';
+
     const modalTitle = document.getElementById('gamePlayModalLabel');
     const slotTitle = document.getElementById('slotGameTitle');
-    if (modalTitle) modalTitle.textContent = `試玩室 — ${gameTitle}`;
-    if (slotTitle) slotTitle.textContent = `${gameTitle} • 虛擬籌碼試玩`;
+    const imgEl = document.getElementById('playroomGameImg');
+    const titleEl = document.getElementById('playroomGameTitle');
+    const catEl = document.getElementById('playroomGameCategory');
+    const rtpEl = document.getElementById('playroomGameRtp');
+    const descEl = document.getElementById('playroomGameDesc');
+
+    if (modalTitle) modalTitle.textContent = `試玩室 — ${found.title}`;
+    if (slotTitle) slotTitle.textContent = `${found.title} • 虛擬籌碼試玩`;
+    if (imgEl) {
+      imgEl.src = found.image;
+      imgEl.alt = found.title;
+    }
+    if (titleEl) titleEl.textContent = `${found.title} (${found.enTitle})`;
+    if (catEl) catEl.textContent = found.categoryLabel;
+    if (rtpEl) rtpEl.textContent = `RTP ${found.rtp}`;
+    if (descEl) descEl.textContent = found.desc;
 
     const tabBtn = document.getElementById(mode === 'roulette' ? 'rouletteModeTab' : 'slotModeTab');
     if (tabBtn) bootstrap.Tab.getOrCreateInstance(tabBtn).show();
@@ -586,6 +509,7 @@
     const bet = Number(betInput ? betInput.value : 100);
 
     if (state.balance < bet) {
+      CasinoAudio.lose();
       showToast('虛擬籌碼不足', '請點擊右上角「錢包」免費領取 +2,000 籌碼！', 'danger');
       return;
     }
@@ -611,10 +535,11 @@
     });
 
     const animTimer = setInterval(() => {
+      CasinoAudio.tick();
       reels.forEach((r) => {
         r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
       });
-    }, 85);
+    }, 95);
 
     setTimeout(() => {
       clearInterval(animTimer);
@@ -634,16 +559,19 @@
         multi = 1.8;
       }
 
+      const gameTitle = activeGame?.title || '皇家黃金拉霸';
       if (multi > 0) {
         const winAmount = Math.round(bet * multi);
         state.balance += winAmount;
-        addHistory(`${activeGameTitle} (${multi}x)`, winAmount - bet);
+        addHistory(`${gameTitle} (${multi}x)`, winAmount - bet);
         reels.forEach((r) => r.classList.add('win-glow'));
+        CasinoAudio.win();
         banner.innerHTML = `<span class="text-gold fw-bold fs-6">🎉 恭喜中獎！獲得 ${multi}x 派彩 +${fmt(winAmount)} 虛擬籌碼！</span>`;
-        showToast('拉霸機中獎！', `您於「${activeGameTitle}」贏得 ${fmt(winAmount)} 虛擬籌碼（${multi}x）！`, 'gold');
-        pushWinnerRecord(state.user ? state.user.username : '您 (Guest)', activeGameTitle, bet, `${multi.toFixed(1)}x`, winAmount);
+        showToast('拉霸機中獎！', `您於「${escapeHtml(gameTitle)}」贏得 ${fmt(winAmount)} 虛擬籌碼（${multi}x）！`, 'gold');
+        pushWinnerRecord(state.user ? state.user.username : '您 (Guest)', gameTitle, bet, `${multi.toFixed(1)}x`, winAmount);
       } else {
-        addHistory(`${activeGameTitle} (未連線)`, -bet);
+        addHistory(`${gameTitle} (未連線)`, -bet);
+        CasinoAudio.lose();
         banner.innerHTML = '<span class="text-secondary">差一點就連線了，再轉一次試試手氣！</span>';
       }
 
@@ -655,14 +583,13 @@
     }, 1050);
   }
 
-  const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-
   function handleRouletteSpin() {
     if (isSpinning) return;
     const bet = Number(document.querySelector('input[name="rouletteBet"]:checked')?.value || 200);
     const pick = document.querySelector('input[name="roulettePick"]:checked')?.value || 'red';
 
     if (state.balance < bet) {
+      CasinoAudio.lose();
       showToast('虛擬籌碼不足', '請點擊右上角「錢包」免費領取 +2,000 籌碼！', 'danger');
       return;
     }
@@ -688,12 +615,13 @@
     banner.innerHTML = '<span class="text-warning">象牙球旋轉落位中...</span>';
 
     const ticker = setInterval(() => {
+      CasinoAudio.tick();
       numEl.textContent = String(Math.floor(Math.random() * 37));
-    }, 75);
+    }, 85);
 
     setTimeout(() => {
       clearInterval(ticker);
-      const rolled = Math.floor(Math.random() * 37); // 0..36
+      const rolled = Math.floor(Math.random() * 37);
       const color = rolled === 0 ? 'green' : RED_NUMBERS.has(rolled) ? 'red' : 'black';
       const colorText = color === 'green' ? 'GREEN 0' : color === 'red' ? 'RED 紅' : 'BLACK 黑';
 
@@ -707,11 +635,13 @@
         const winAmount = bet * multi;
         state.balance += winAmount;
         addHistory(`幸運輪盤 (${colorText} ${multi}x)`, winAmount - bet);
+        CasinoAudio.win();
         banner.innerHTML = `<span class="text-gold fw-bold fs-6">🎉 猜中 ${colorText}（${rolled} 號）！派彩 +${fmt(winAmount)} 籌碼！</span>`;
         showToast('輪盤命中！', `開出 ${rolled} (${colorText})，恭喜贏得 ${fmt(winAmount)} 虛擬籌碼！`, 'success');
         pushWinnerRecord(state.user ? state.user.username : '您 (Guest)', '歐洲幸運輪盤', bet, `${multi.toFixed(1)}x`, winAmount);
       } else {
         addHistory(`幸運輪盤 (開出 ${rolled})`, -bet);
+        CasinoAudio.lose();
         banner.innerHTML = `<span class="text-secondary">開出 ${rolled} (${colorText})，下次一定中！</span>`;
       }
 
@@ -723,7 +653,7 @@
     }, 1150);
   }
 
-  /* ---------------------- 8. Promo Redemption & Auth ---------------------- */
+  /* ---------------------- 9. Promo Redemption ---------------------- */
   function redeemCode(rawCode) {
     const code = (rawCode || '').trim().toUpperCase();
     if (!code) {
@@ -732,11 +662,11 @@
     }
     const promo = PROMO_CODES[code];
     if (!promo) {
-      showToast('無效的優惠代碼', `找不到代碼「${code}」，可嘗試 ROYAL2026、DAILY2000 或 VIP8888。`, 'danger');
+      showToast('無效的優惠代碼', `找不到代碼「${escapeHtml(code)}」，可嘗試 ROYAL2026、DAILY2000 或 VIP8888。`, 'danger');
       return;
     }
     if (state.redeemedCodes.includes(code)) {
-      showToast('代碼已兌換過', `您已經兌換過「${code}」，歡迎嘗試其他活動代碼或每日免費領籌碼！`, 'info');
+      showToast('代碼已兌換過', `您已經兌換過「${escapeHtml(code)}」，歡迎嘗試其他活動代碼或每日免費領籌碼！`, 'info');
       return;
     }
 
@@ -744,22 +674,151 @@
     state.balance += promo.amount;
     state.xp += promo.xp;
     addHistory(`兌換優惠碼 ${code}`, promo.amount);
+    CasinoAudio.coin();
     syncUI();
-    showToast('兌換成功！', `${promo.label}已入帳 +${fmt(promo.amount)} 虛擬籌碼與 +${promo.xp} VIP 經驗！`, 'success');
+    showToast('兌換成功！', `${escapeHtml(promo.label)}已入帳 +${fmt(promo.amount)} 虛擬籌碼與 +${promo.xp} VIP 經驗！`, 'success');
   }
 
-  /* ---------------------- 9. Event Listeners & Init ---------------------- */
+  /* ---------------------- 10. Smooth Parallax, Scroll Reveal & Floating Top ---------------------- */
+  function initParallaxAndScrollUI() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroSection = document.getElementById('heroCarousel');
+    const bgLayers = Array.from(document.querySelectorAll('[data-parallax-bg]'));
+    const floatLayers = Array.from(document.querySelectorAll('[data-parallax-float]'));
+    const backToTopBtn = document.getElementById('floatingTopBtn');
+
+    let ticking = false;
+
+    function updateOnScroll() {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('is-visible', scrollY > 420);
+      }
+
+      if (reducedMotion) return;
+
+      const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
+
+      for (const el of bgLayers) {
+        const isHeroBg = Boolean(heroSection && heroSection.contains(el));
+        const speed = parseFloat(el.dataset.parallaxBg) || 0.28;
+
+        if (isHeroBg && heroRect) {
+          const maxShift = Math.max(40, heroRect.height * 0.14);
+          const shift = Math.max(0, Math.min(maxShift, scrollY * speed));
+          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+          continue;
+        }
+
+        const container = el.parentElement;
+        if (!container) continue;
+        const rect = container.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+        const centerDelta = rect.top + rect.height / 2 - vh / 2;
+        const maxShift = Math.max(40, rect.height * 0.16);
+        const shift = Math.max(-maxShift, Math.min(maxShift, -centerDelta * speed));
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+      }
+
+      for (const el of floatLayers) {
+        const isHeroFloat = Boolean(heroSection && heroSection.contains(el));
+        const speed = parseFloat(el.dataset.parallaxFloat) || 0.12;
+
+        if (isHeroFloat) {
+          const shift = Math.max(-45, Math.min(45, scrollY * speed));
+          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+          continue;
+        }
+
+        const anchor = el.closest('section') || el.parentElement;
+        if (!anchor) continue;
+        const rect = anchor.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+        const centerDelta = rect.top + rect.height / 2 - vh / 2;
+        const shift = Math.max(-65, Math.min(65, centerDelta * speed));
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      }
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    backToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+    updateOnScroll();
+  }
+
+  function initScrollReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (items.length === 0) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function initMobileNavbarAutoCollapse() {
+    const navCollapse = document.getElementById('mainNavbar');
+    if (!navCollapse) return;
+
+    navCollapse.addEventListener('click', (e) => {
+      const targetLink = e.target.closest('a.nav-link:not(.dropdown-toggle), a.dropdown-item');
+      if (!targetLink || !navCollapse.classList.contains('show')) return;
+      const collapseInstance = bootstrap.Collapse.getInstance(navCollapse) || bootstrap.Collapse.getOrCreateInstance(navCollapse);
+      collapseInstance.hide();
+    });
+  }
+
+  /* ---------------------- 11. Event Listeners & Init ---------------------- */
   document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Static Popovers
     document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => {
       new bootstrap.Popover(el);
     });
 
-    // Render Initial Data
     syncUI();
     renderGames();
     renderWinnersTable(false);
     startLiveTickers();
+    initParallaxAndScrollUI();
+    initScrollReveal();
+    initMobileNavbarAutoCollapse();
+
+    // Sound Toggle Button inside Playroom
+    document.getElementById('soundToggleBtn')?.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      syncSoundButton();
+      saveState();
+      if (state.soundEnabled) CasinoAudio.coin();
+      showToast('音效設定已更新', state.soundEnabled ? '已開啟試玩室模擬音效。' : '已靜音模擬音效。', 'info');
+    });
 
     // Category Pills Click
     document.getElementById('gameCategoryPills')?.addEventListener('click', (e) => {
@@ -802,14 +861,15 @@
     document.getElementById('gameGrid')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.launch-game-btn');
       if (!btn) return;
-      const game = GAMES.find((g) => g.id === btn.dataset.gameId);
-      if (game) openPlayroom(game.title, game.mode);
+      openPlayroom(btn.dataset.gameId);
     });
 
-    // Hero & Member Quick Launch Buttons
-    document.getElementById('heroPlaySlotBtn')?.addEventListener('click', () => openPlayroom('皇家黃金拉霸', 'slot'));
-    document.getElementById('heroPlayRouletteBtn')?.addEventListener('click', () => openPlayroom('歐洲幸運輪盤', 'roulette'));
-    document.getElementById('openQuickSlotBtn')?.addEventListener('click', () => openPlayroom('皇家黃金拉霸', 'slot'));
+    // Hero, Parallax Banners & Member Quick Launch Buttons
+    document.getElementById('heroPlaySlotBtn')?.addEventListener('click', () => openPlayroom('royal-slot', 'slot'));
+    document.getElementById('heroPlayRouletteBtn')?.addEventListener('click', () => openPlayroom('european-roulette', 'roulette'));
+    document.getElementById('parallaxRouletteBtn')?.addEventListener('click', () => openPlayroom('european-roulette', 'roulette'));
+    document.getElementById('parallaxSlotBtn')?.addEventListener('click', () => openPlayroom('royal-slot', 'slot'));
+    document.getElementById('openQuickSlotBtn')?.addEventListener('click', () => openPlayroom('royal-slot', 'slot'));
 
     // Slot & Roulette Spin Buttons
     document.getElementById('spinSlotBtn')?.addEventListener('click', handleSlotSpin);
@@ -825,6 +885,7 @@
     document.getElementById('claimFreeChipsBtn')?.addEventListener('click', () => {
       state.balance += 2000;
       addHistory('每日免費補充籌碼', 2000);
+      CasinoAudio.coin();
       syncUI();
       showToast('籌碼已入帳', '成功領取 +2,000 免費虛擬籌碼！', 'success');
     });
@@ -852,10 +913,11 @@
         try {
           await navigator.clipboard.writeText(code);
         } catch {
-          // Fallback silently if clipboard API is unavailable
+          // Fallback silently if clipboard API is unavailable on file://
         }
         if (promoInput) promoInput.value = code;
-        showToast('已複製優惠碼', `優惠碼 <strong>${code}</strong> 已複製並自動填入虛擬錢包兌換欄！`, 'gold');
+        CasinoAudio.coin();
+        showToast('已複製優惠碼', `優惠碼 <strong>${escapeHtml(code)}</strong> 已複製並自動填入虛擬錢包兌換欄！`, 'gold');
       });
     });
 
@@ -902,7 +964,8 @@
       bootstrap.Modal.getOrCreateInstance(document.getElementById('authModal')).hide();
       loginForm.reset();
       loginForm.classList.remove('was-validated');
-      showToast('歡迎回來！', `尊榮會員 <strong>${username}</strong> 模擬登入成功。`, 'success');
+      CasinoAudio.coin();
+      showToast('歡迎回來！', `尊榮會員 <strong>${escapeHtml(username)}</strong> 模擬登入成功。`, 'success');
     });
 
     // Bootstrap 5 Constraint Validation: Register Form
@@ -922,7 +985,8 @@
       bootstrap.Modal.getOrCreateInstance(document.getElementById('authModal')).hide();
       registerForm.reset();
       registerForm.classList.remove('was-validated');
-      showToast('註冊成功！', `歡迎 <strong>${username}</strong>！已贈送 +3,000 迎新虛擬籌碼。`, 'gold');
+      CasinoAudio.win();
+      showToast('註冊成功！', `歡迎 <strong>${escapeHtml(username)}</strong>！已贈送 +3,000 迎新虛擬籌碼。`, 'gold');
     });
 
     // Logout

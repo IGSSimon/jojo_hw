@@ -11,9 +11,10 @@
 
 ## 主要功能特色
 
-- **奢華黑金深色視覺**：以 Bootstrap 5.3 原生 `data-bs-theme="dark"` 搭配黑曜石深藍、香檳金與祖母綠配色，搭配 13 張專屬黑金賭場視覺素材。
+- **奢華黑金深色視覺與 Parallax 視差捲動**：以 Bootstrap 5.3 原生 `data-bs-theme="dark"` 搭配黑曜石深藍、香檳金與祖母綠配色，整合 GPU 加速 Hero 輪播視差、兩組全寬賭場視差轉場帶、多層花色浮水印與 Scroll Reveal 進場動畫。
 - **互動遊戲大廳（12 款遊戲）**：支援 **分類頁籤（Nav Pills）**、**關鍵字即時搜尋（Input Group）**、**動態麵包屑（Breadcrumb）** 與 **分頁切換（Pagination）**。
 - **雙模式迷你互動試玩室（Modal）**：
+  - 顯示所選遊戲封面縮圖與 RTP 資訊條，並內建 **Web Audio API 模擬音效與靜音開關**。
   - **豪華 3 軸拉霸機（Royal Slot）**：可選 100 / 500 / 1,000 下注額，最高 25 倍模擬派彩。
   - **幸運紅黑輪盤（Lucky Roulette）**：紅 / 黑 2 倍、幸運綠 `0` 14 倍即時開獎。
 - **我的虛擬錢包（Offcanvas）**：
@@ -29,7 +30,7 @@
 
 本網站共整合 20 項 Bootstrap 5 元件與工具，完整對照表請見 [docs/bootstrap5-components.md](./docs/bootstrap5-components.md)：
 
-- **導覽與佈局**：Grid System (RWD)、Dark Mode (`data-bs-theme="dark"`)、Sticky Navbar、Dropdown、Breadcrumb、Navs & Pills/Tabs、Pagination
+- **導覽與佈局**：Grid System (RWD)、Dark Mode (`data-bs-theme="dark"`)、Sticky Navbar（含手機版點擊自動收合）、ScrollSpy (`data-bs-spy="scroll"`)、Dropdown、Breadcrumb、Navs & Pills/Tabs、Pagination
 - **視覺與內容**：Carousel（淡入淡出輪播）、Cards、Ratio (`16x9`)、Badges、Responsive Table、Accordion（FAQ）
 - **互動與回饋**：Modal、Offcanvas、Dismissible Alert、Toast、Animated Progress Bar、Tooltip、Popover、Floating Labels / Input Group / Form Validation / Spinners
 
@@ -43,9 +44,10 @@ AI_Web/
 ├── css/
 │   └── style.css                   # 黑金賭場主題樣式、光暈按鈕、拉霸與輪盤動畫
 ├── js/
-│   └── main.js                     # 遊戲篩選分頁、虛擬錢包、VIP 系統、試玩遊戲與模擬大獎
+│   ├── data.js                     # 遊戲目錄、優惠碼、VIP 等級與初始榜單設定資料
+│   └── main.js                     # 遊戲篩選分頁、虛擬錢包、試玩室音效、Parallax 與 Scroll Reveal
 ├── assets/
-│   └── images/                     # 12 張黑金賭場主題圖檔 + 1 張 21 點專屬 SVG 封面
+│   └── images/                     # 12 張輕量化黑金賭場圖檔（共 1.37 MB）+ 1 張 21 點 SVG 封面
 ├── docs/
 │   ├── spec.md                     # 網站設計規格書
 │   └── bootstrap5-components.md    # Bootstrap 5 元件應用對照清單

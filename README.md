@@ -18,9 +18,9 @@
 
 ![ROYAL CROWN Hero](./AI_Web/assets/images/hero-welcome.jpg)
 
-- 以 **Bootstrap 5.3** 原生深色主題（`data-bs-theme="dark"`）搭配黑金奢華風格打造。
-- 完整整合 **20 項 Bootstrap 5 元件**（Navbar、Carousel、Nav Pills、Cards、Pagination、Responsive Table、Modal、Offcanvas、Accordion、Progress Bar、Toast、Tooltip、Popover、Form Validation、Spinners 等）。
-- 內建純前端 `localStorage` **虛擬籌碼錢包**、**豪華 3 軸拉霸機** 與 **幸運紅黑輪盤** 互動試玩室。
+- 以 **Bootstrap 5.3** 原生深色主題（`data-bs-theme="dark"`）搭配黑金奢華風格、**Parallax 視差捲動** 與 **Scroll Reveal** 進場動畫打造。
+- 完整整合 **20+ 項 Bootstrap 5 元件**（Navbar、ScrollSpy、Carousel、Nav Pills、Cards、Pagination、Responsive Table、Modal、Offcanvas、Accordion、Progress Bar、Toast、Tooltip、Popover、Form Validation、Spinners 等）。
+- 內建純前端 `localStorage` **虛擬籌碼錢包**、**Web Audio API 模擬音效**、**豪華 3 軸拉霸機** 與 **幸運紅黑輪盤** 互動試玩室。
 - 詳細規格與元件對照請參閱：[AI_Web/README.md](./AI_Web/README.md)、[AI_Web/docs/spec.md](./AI_Web/docs/spec.md)。
 
 ---
