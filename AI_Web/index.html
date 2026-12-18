@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROYAL CROWN 皇家皇冠娛樂城 | 奢華線上博弈前端展示</title>
+  <meta name="description" content="ROYAL CROWN 皇家皇冠娛樂城 — 以 Bootstrap 5 打造的奢華黑金風 Online Casino 前端教學展示網站，內含虛擬籌碼錢包與互動試玩體驗。">
+
+  <!-- Google Fonts: Cinzel + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Luxury Casino Theme -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- 1. Top Dismissible Alert (18+ & Educational Disclaimer) -->
+  <div class="alert alert-casino-banner alert-dismissible fade show rounded-0 mb-0 py-2 border-0 border-bottom border-gold-subtle" role="alert">
+    <div class="container d-flex flex-wrap align-items-center justify-content-center gap-2 small">
+      <span class="badge text-bg-danger rounded-pill fw-bold">18+</span>
+      <span>
+        <strong>前端技術教學示範站：</strong>本站所有遊戲、籌碼與獎金均為純前端虛擬數值模擬，不涉及任何真實金流或博弈行為。請秉持理性娛樂原則。
+      </span>
+      <button type="button" class="btn-close btn-close-white position-static ms-2 p-1" data-bs-dismiss="alert" aria-label="關閉聲明"></button>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Navbar + Dropdown + Wallet & Auth Controls -->
+  <header class="sticky-top z-3">
+    <nav class="navbar navbar-expand-lg navbar-casino py-2">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+          <span class="brand-emblem d-inline-flex align-items-center justify-content-center rounded-circle">
+            <i class="bi bi-gem"></i>
+          </span>
+          <div class="d-flex flex-column lh-1">
+            <span class="font-display fw-bold text-gold-gradient fs-5 tracking-wide">ROYAL CROWN</span>
+            <small class="text-secondary" style="font-size: 0.68rem; letter-spacing: 0.14em;">皇家皇冠娛樂城</small>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-gold-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="切換導覽選單">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#heroCarousel">首頁</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#lobby" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                遊戲大廳
+              </a>
+              <ul class="dropdown-menu dropdown-menu-casino shadow-lg">
+                <li><a class="dropdown-item" href="#lobby" data-category-jump="all"><i class="bi bi-grid-fill me-2 text-gold"></i>全部遊戲 (12)</a></li>
+                <li><hr class="dropdown-divider border-gold-subtle"></li>
+                <li><a class="dropdown-item" href="#lobby" data-category-jump="slots"><i class="bi bi-7-square-fill me-2 text-warning"></i>電子老虎機 Slots</a></li>
+                <li><a class="dropdown-item" href="#lobby" data-category-jump="live"><i class="bi bi-camera-video-fill me-2 text-danger"></i>真人荷官 Live</a></li>
+                <li><a class="dropdown-item" href="#lobby" data-category-jump="table"><i class="bi bi-suit-spade-fill me-2 text-info"></i>桌面撲克 Table</a></li>
+                <li><a class="dropdown-item" href="#lobby" data-category-jump="sports"><i class="bi bi-trophy-fill me-2 text-success"></i>體育電競 Sports</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#winners">即時大獎</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#promotions">優惠活動</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#vip">VIP 俱樂部</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">常見問題</a>
+            </li>
+          </ul>
+
+          <!-- Right Controls: Virtual Wallet Offcanvas Trigger + Auth Modal / User Dropdown -->
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="btn btn-wallet-pill d-inline-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#walletOffcanvas" aria-controls="walletOffcanvas">
+              <i class="bi bi-coin text-warning"></i>
+              <span class="fw-bold tabular-nums" id="navBalance">10,000</span>
+              <span class="badge bg-gold text-dark rounded-pill px-2 py-1" style="font-size: 0.7rem;">錢包</span>
+            </button>
+
+            <!-- Guest Auth Buttons -->
+            <div id="guestAuthControls" class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-gold btn-sm px-3" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-tab="login">
+                登入
+              </button>
+              <button type="button" class="btn btn-gold btn-sm px-3 fw-bold" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-tab="register">
+                免費註冊
+              </button>
+            </div>
+
+            <!-- Logged-in Member Dropdown -->
+            <div id="memberAuthControls" class="dropdown d-none">
+              <button class="btn btn-outline-gold btn-sm dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i>
+                <span id="memberNameDisplay">VIP 貴賓</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-casino shadow-lg">
+                <li><span class="dropdown-item-text small text-secondary">目前等級：<strong class="text-gold" id="dropdownVipRank">青銅會員</strong></span></li>
+                <li><hr class="dropdown-divider border-gold-subtle"></li>
+                <li><button class="dropdown-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#walletOffcanvas"><i class="bi bi-wallet2 me-2 text-gold"></i>我的虛擬錢包</button></li>
+                <li><button class="dropdown-item" type="button" id="openQuickSlotBtn"><i class="bi bi-joystick me-2 text-warning"></i>快速開啟拉霸試玩</button></li>
+                <li><hr class="dropdown-divider border-gold-subtle"></li>
+                <li><button class="dropdown-item text-danger" type="button" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>登出帳號</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. Hero Carousel -->
+    <section id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="幻燈片 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="幻燈片 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="幻燈片 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="hero-slide" style="background-image: url('assets/images/hero-welcome.jpg');">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative z-1 py-5">
+              <div class="row align-items-center min-hero-height">
+                <div class="col-lg-7">
+                  <span class="badge badge-gold-soft px-3 py-2 mb-3 rounded-pill">
+                    <i class="bi bi-stars me-1"></i> 新會員尊榮迎新禮遇
+                  </span>
+                  <h1 class="display-4 fw-bold mb-3">
+                    <span class="font-display text-gold-gradient d-block">ROYAL CROWN</span>
+                    開局即享 10,000 虛擬籌碼
+                  </h1>
+                  <p class="lead text-light-emphasis mb-4">
+                    沉浸式蒙地卡羅黑金賭場氛圍，匯聚電子老虎機、真人百家樂、幸運輪盤與德州撲克，體驗極致流暢的線上互動娛樂。
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <button type="button" class="btn btn-gold btn-lg px-4 fw-bold shadow-gold" id="heroPlaySlotBtn">
+                      <i class="bi bi-play-circle-fill me-2"></i>立即免費試玩
+                    </button>
+                    <a href="#lobby" class="btn btn-outline-light btn-lg px-4">
+                      探索遊戲大廳 <i class="bi bi-arrow-down-short"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="hero-slide" style="background-image: url('assets/images/game-baccarat.jpg');">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative z-1 py-5">
+              <div class="row align-items-center min-hero-height">
+                <div class="col-lg-7">
+                  <span class="badge text-bg-danger px-3 py-2 mb-3 rounded-pill">
+                    <i class="bi bi-broadcast me-1"></i> LIVE 4K 真人荷官廳
+                  </span>
+                  <h2 class="display-4 fw-bold mb-3">
+                    尊榮祖母綠賭桌<br>
+                    <span class="text-gold-gradient">零時差臨場體驗</span>
+                  </h2>
+                  <p class="lead text-light-emphasis mb-4">
+                    頂級 VIP 百家樂、拉斯維加斯 21 點與歐洲幸運輪盤，隨時切換多桌視角，盡享高規格禮賓服務。
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <button type="button" class="btn btn-gold btn-lg px-4 fw-bold shadow-gold" id="heroPlayRouletteBtn">
+                      <i class="bi bi-record-circle-fill me-2"></i>進入幸運輪盤
+                    </button>
+                    <a href="#vip" class="btn btn-outline-gold btn-lg px-4">
+                      查看 VIP 權益
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="hero-slide" style="background-image: url('assets/images/game-zeus-jackpot.jpg');">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative z-1 py-5">
+              <div class="row align-items-center min-hero-height">
+                <div class="col-lg-7">
+                  <span class="badge text-bg-warning text-dark px-3 py-2 mb-3 rounded-pill fw-bold">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> PROGRESSIVE JACKPOT
+                  </span>
+                  <h2 class="display-4 fw-bold mb-3">
+                    百萬累積彩金池<br>
+                    <span class="text-gold-gradient">一轉改寫榮耀傳奇</span>
+                  </h2>
+                  <p class="lead text-light-emphasis mb-4">
+                    高達 97.8% 模擬返還率，每日免費領取簽到籌碼，立即旋轉豪華 3 軸拉霸機挑戰 50 倍皇家皇冠頭獎！
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <button type="button" class="btn btn-gold btn-lg px-4 fw-bold shadow-gold" data-bs-toggle="offcanvas" data-bs-target="#walletOffcanvas">
+                      <i class="bi bi-gift-fill me-2"></i>領取每日免費籌碼
+                    </button>
+                    <a href="#promotions" class="btn btn-outline-light btn-lg px-4">
+                      查看優惠代碼
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">上一張</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">下一張</span>
+      </button>
+    </section>
+
+    <!-- 4. Progressive Jackpot Strip + Platform Highlights -->
+    <section class="jackpot-strip py-4 border-top border-bottom border-gold-subtle">
+      <div class="container">
+        <div class="row g-3 align-items-center text-center text-md-start">
+          <div class="col-12 col-md-4">
+            <div class="jackpot-box p-3 rounded-3">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="badge bg-gold text-dark fw-bold">GRAND JACKPOT</span>
+                <span class="small text-success"><i class="bi bi-circle-fill me-1" style="font-size:0.55rem;"></i>即時累積中</span>
+              </div>
+              <div class="font-display fs-3 fw-bold text-gold-gradient tabular-nums" id="jackpotGrand">$ 18,452,960</div>
+              <div class="progress mt-2" style="height: 6px;" role="progressbar" aria-label="Grand Jackpot 獎池熱度" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width: 82%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="jackpot-box p-3 rounded-3">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="badge text-bg-danger">MAJOR</span>
+                <span class="small text-secondary d-none d-sm-inline">超級彩金</span>
+              </div>
+              <div class="font-display fs-4 fw-bold text-light tabular-nums" id="jackpotMajor">$ 2,684,120</div>
+              <small class="text-secondary">目前在線玩家：<strong class="text-light tabular-nums" id="onlineCount">3,482</strong></small>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="jackpot-box p-3 rounded-3">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="badge text-bg-info text-dark">MINI</span>
+                <span class="small text-secondary d-none d-sm-inline">幸運彩金</span>
+              </div>
+              <div class="font-display fs-4 fw-bold text-light tabular-nums" id="jackpotMini">$ 394,550</div>
+              <small class="text-secondary">今日派彩次數：<strong class="text-success tabular-nums" id="payoutCount">1,294</strong></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Game Lobby (Breadcrumb + Nav Pills + Search Input Group + Cards + Ratio + Badges + Tooltips + Pagination) -->
+    <section id="lobby" class="py-5">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-2">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="#top" class="text-gold text-decoration-none">首頁</a></li>
+            <li class="breadcrumb-item"><a href="#lobby" class="text-secondary text-decoration-none">遊戲大廳</a></li>
+            <li class="breadcrumb-item active text-light" aria-current="page" id="lobbyBreadcrumbCurrent">全部遊戲</li>
+          </ol>
+        </nav>
+
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-6">
+            <h2 class="fw-bold mb-1">
+              <i class="bi bi-suit-diamond-fill text-gold me-2"></i>精選遊戲大廳
+            </h2>
+            <p class="text-secondary mb-0">點擊任一遊戲即可進入互動試玩室，以虛擬籌碼體驗拉霸與幸運輪盤！</p>
+          </div>
+          <div class="col-lg-6">
+            <!-- Search Input Group -->
+            <div class="input-group input-group-casino">
+              <span class="input-group-text bg-dark-card border-gold-subtle text-gold">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="search" id="gameSearchInput" class="form-control bg-dark-card border-gold-subtle" placeholder="搜尋遊戲名稱（例如：百家樂、拉霸、輪盤、撲克）..." aria-label="搜尋遊戲">
+              <button class="btn btn-outline-gold" type="button" id="clearSearchBtn">清除</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Nav Pills -->
+        <ul class="nav nav-pills nav-pills-casino gap-2 mb-4" id="gameCategoryPills" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" type="button" data-category="all" data-label="全部遊戲">
+              <i class="bi bi-grid-fill me-1"></i>全部遊戲 <span class="badge bg-dark-subtle text-light ms-1">12</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" data-category="slots" data-label="電子老虎機">
+              <i class="bi bi-7-square-fill me-1"></i>電子老虎機
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" data-category="live" data-label="真人荷官">
+              <i class="bi bi-camera-video-fill me-1"></i>真人荷官
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" data-category="table" data-label="桌面撲克">
+              <i class="bi bi-suit-spade-fill me-1"></i>桌面撲克
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" data-category="sports" data-label="體育電競">
+              <i class="bi bi-trophy-fill me-1"></i>體育電競
+            </button>
+          </li>
+        </ul>
+
+        <!-- Game Cards Grid (Rendered dynamically by JS with Ratio, Badges, Tooltips) -->
+        <div class="row g-4" id="gameGrid"></div>
+
+        <!-- Empty State -->
+        <div id="gameEmptyState" class="text-center py-5 d-none">
+          <i class="bi bi-emoji-frown fs-1 text-gold mb-2 d-block"></i>
+          <h5>找不到符合條件的遊戲</h5>
+          <p class="text-secondary">請嘗試其他關鍵字或切換回「全部遊戲」分類。</p>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="遊戲大廳分頁" class="mt-5">
+          <ul class="pagination pagination-casino justify-content-center mb-0" id="gamePagination"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 6. Live Winners Table (Responsive Table + Badges) -->
+    <section id="winners" class="py-5 bg-section-alt border-top border-bottom border-gold-subtle">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="badge text-bg-success rounded-pill mb-2"><i class="bi bi-activity me-1"></i>LIVE FEED</span>
+            <h2 class="fw-bold mb-1">即時大獎排行榜</h2>
+            <p class="text-secondary mb-0">每秒模擬更新派彩紀錄 — 你在試玩室贏得的獎金也會即時登上榜單！</p>
+          </div>
+          <button type="button" class="btn btn-outline-gold btn-sm" id="simulateWinnerBtn">
+            <i class="bi bi-arrow-clockwise me-1"></i>模擬一筆新派彩
+          </button>
+        </div>
+
+        <div class="card card-casino overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-dark table-hover table-striped align-middle mb-0">
+              <thead>
+                <tr class="text-gold small text-uppercase">
+                  <th scope="col" class="ps-4">玩家帳號</th>
+                  <th scope="col">遊戲名稱</th>
+                  <th scope="col" class="text-end">下注籌碼</th>
+                  <th scope="col" class="text-center">中獎倍率</th>
+                  <th scope="col" class="text-end">派彩金額</th>
+                  <th scope="col" class="text-end pe-4">時間</th>
+                </tr>
+              </thead>
+              <tbody id="winnersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Promotions Section (Cards + Detail Modal + Copy Promo Code Toast) -->
+    <section id="promotions" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="badge badge-gold-soft px-3 py-2 rounded-pill mb-2">EXCLUSIVE OFFERS</span>
+          <h2 class="fw-bold">尊榮優惠與體驗活動</h2>
+          <p class="text-secondary mx-auto" style="max-width: 600px;">複製下方虛擬活動代碼，即可前往右側「我的虛擬錢包」兌換加碼體驗籌碼。</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Promo 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-casino h-100 promo-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <span class="promo-icon rounded-3"><i class="bi bi-gift-fill"></i></span>
+                  <span class="badge text-bg-danger rounded-pill">限時熱門</span>
+                </div>
+                <h5 class="card-title fw-bold">迎新雙倍體驗金</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  新註冊會員輸入專屬優惠碼，立即加贈 <strong class="text-gold">5,000 虛擬籌碼</strong>，暢玩全館 12 款精選博弈展示遊戲。
+                </p>
+                <div class="promo-code-box d-flex align-items-center justify-content-between px-3 py-2 rounded-2 mb-3">
+                  <code class="text-gold fw-bold fs-6">ROYAL2026</code>
+                  <button type="button" class="btn btn-sm btn-outline-gold copy-promo-btn" data-code="ROYAL2026">
+                    <i class="bi bi-clipboard me-1"></i>複製
+                  </button>
+                </div>
+                <button type="button" class="btn btn-gold w-100 fw-bold promo-detail-btn"
+                  data-title="迎新雙倍體驗金"
+                  data-code="ROYAL2026"
+                  data-bonus="5,000"
+                  data-desc="專為新加入皇家皇冠娛樂城前端示範站的訪客準備。兌換後將即時匯入 5,000 虛擬籌碼至您的本機錢包，並同步增加 500 點 VIP 經驗值。">
+                  查看活動詳情
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-casino h-100 promo-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <span class="promo-icon rounded-3"><i class="bi bi-calendar-check-fill"></i></span>
+                  <span class="badge bg-gold text-dark rounded-pill">每日可領</span>
+                </div>
+                <h5 class="card-title fw-bold">每日皇家簽到補血包</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  籌碼見底免煩惱！隨時開啟右側虛擬錢包面板，即可免費領取 <strong class="text-gold">2,000 虛擬籌碼</strong> 繼續挑戰頭獎。
+                </p>
+                <div class="promo-code-box d-flex align-items-center justify-content-between px-3 py-2 rounded-2 mb-3">
+                  <code class="text-gold fw-bold fs-6">DAILY2000</code>
+                  <button type="button" class="btn btn-sm btn-outline-gold copy-promo-btn" data-code="DAILY2000">
+                    <i class="bi bi-clipboard me-1"></i>複製
+                  </button>
+                </div>
+                <button type="button" class="btn btn-outline-gold w-100 fw-bold promo-detail-btn"
+                  data-title="每日皇家簽到補血包"
+                  data-code="DAILY2000"
+                  data-bonus="2,000"
+                  data-desc="除了透過右側虛擬錢包一鍵領取每日籌碼外，亦可輸入代碼 DAILY2000 獲得額外 2,000 虛擬籌碼加碼補助。">
+                  查看活動詳情
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo 3 -->
+          <div class="col-12 col-md-12 col-lg-4">
+            <div class="card card-casino h-100 promo-card">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <span class="promo-icon rounded-3"><i class="bi bi-gem"></i></span>
+                  <span class="badge text-bg-info text-dark rounded-pill">VIP 專屬</span>
+                </div>
+                <h5 class="card-title fw-bold">週末尊爵 VIP 返水禮</h5>
+                <p class="card-text text-secondary small flex-grow-1">
+                  黃金等級以上會員輸入專屬代碼可獲得 <strong class="text-gold">8,888 虛擬紅利</strong>，體驗高倍率下注快感。
+                </p>
+                <div class="promo-code-box d-flex align-items-center justify-content-between px-3 py-2 rounded-2 mb-3">
+                  <code class="text-gold fw-bold fs-6">VIP8888</code>
+                  <button type="button" class="btn btn-sm btn-outline-gold copy-promo-btn" data-code="VIP8888">
+                    <i class="bi bi-clipboard me-1"></i>複製
+                  </button>
+                </div>
+                <button type="button" class="btn btn-outline-gold w-100 fw-bold promo-detail-btn"
+                  data-title="週末尊爵 VIP 返水禮"
+                  data-code="VIP8888"
+                  data-bonus="8,888"
+                  data-desc="皇家皇冠 VIP 專屬體驗禮遇，輸入代碼即可領取 8,888 虛擬籌碼（每個瀏覽器限兌換一次，僅供展示體驗）。">
+                  查看活動詳情
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VIP Club Section (Progress Bar + Cards + Popovers) -->
+    <section id="vip" class="py-5 bg-section-alt border-top border-bottom border-gold-subtle">
+      <div class="container">
+        <div class="row align-items-center g-4 mb-5">
+          <div class="col-lg-5">
+            <span class="badge badge-gold-soft px-3 py-2 rounded-pill mb-2">ROYAL VIP CLUB</span>
+            <h2 class="fw-bold mb-2">尊榮 VIP 會員階級</h2>
+            <p class="text-secondary mb-3">
+              每一次於試玩室下注都會累積虛擬 VIP 經驗值（XP），自動晉升至更高階級，解鎖尊貴徽章與模擬返水比例。
+            </p>
+            <button type="button" class="btn btn-outline-gold btn-sm"
+              data-bs-toggle="popover"
+              data-bs-trigger="focus"
+              data-bs-title="VIP 晉級規則說明"
+              data-bs-content="於拉霸機或輪盤每下注 100 虛擬籌碼即可獲得 100 XP：白銀需 2,000 XP、黃金需 6,000 XP、鑽石需 15,000 XP、皇家黑卡需 30,000 XP。">
+              <i class="bi bi-info-circle me-1"></i>查看 VIP 計算規則（Popover）
+            </button>
+          </div>
+          <div class="col-lg-7">
+            <div class="card card-casino p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                <div>
+                  <span class="text-secondary small d-block">目前您的會員階級</span>
+                  <h4 class="fw-bold text-gold mb-0" id="vipCurrentTier">青銅會員 (Bronze)</h4>
+                </div>
+                <div class="text-end">
+                  <span class="text-secondary small d-block">累積經驗值</span>
+                  <strong class="tabular-nums fs-5"><span id="vipCurrentXp">450</span> / <span id="vipNextXp">2,000</span> XP</strong>
+                </div>
+              </div>
+              <div class="progress bg-black" style="height: 16px;" role="progressbar" aria-label="VIP 升級進度" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-gold-bar fw-bold text-dark small" id="vipProgressBar" style="width: 22%;">22%</div>
+              </div>
+              <div class="d-flex justify-content-between small text-secondary mt-2">
+                <span>距離下一等級：<strong class="text-light" id="vipNextTierName">白銀會員</strong></span>
+                <span>專屬模擬返水：<strong class="text-gold" id="vipCurrentRebate">0.5%</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 VIP Tier Cards -->
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="card card-casino h-100 text-center p-3">
+              <i class="bi bi-shield-fill fs-2 mb-2" style="color: #cd7f32;"></i>
+              <h6 class="fw-bold mb-1">青銅 / 白銀</h6>
+              <div class="small text-secondary mb-2">0 ~ 5,999 XP</div>
+              <span class="badge bg-dark border border-secondary text-light mx-auto">模擬返水 0.5% ~ 0.8%</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card card-casino h-100 text-center p-3">
+              <i class="bi bi-award-fill fs-2 mb-2 text-warning"></i>
+              <h6 class="fw-bold mb-1">黃金會員</h6>
+              <div class="small text-secondary mb-2">6,000+ XP</div>
+              <span class="badge bg-dark border border-warning text-warning mx-auto">模擬返水 1.2%</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card card-casino h-100 text-center p-3">
+              <i class="bi bi-gem fs-2 mb-2 text-info"></i>
+              <h6 class="fw-bold mb-1">鑽石貴賓</h6>
+              <div class="small text-secondary mb-2">15,000+ XP</div>
+              <span class="badge bg-dark border border-info text-info mx-auto">模擬返水 1.8%</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card card-casino h-100 text-center p-3 border-gold">
+              <i class="bi bi-trophy-fill fs-2 mb-2 text-gold"></i>
+              <h6 class="fw-bold mb-1 text-gold">皇家黑卡</h6>
+              <div class="small text-secondary mb-2">30,000+ XP</div>
+              <span class="badge bg-gold text-dark mx-auto fw-bold">模擬返水 2.5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ Accordion -->
+    <section id="faq" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="text-center mb-4">
+              <span class="badge badge-gold-soft px-3 py-2 rounded-pill mb-2">HELP CENTER</span>
+              <h2 class="fw-bold">常見問題與公平性說明</h2>
+              <p class="text-secondary">了解虛擬籌碼運作方式、RNG 亂數模擬與 Bootstrap 5 前端架構設計。</p>
+            </div>
+
+            <div class="accordion accordion-casino" id="casinoFaqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    <i class="bi bi-question-circle-fill text-gold me-2"></i>本站的虛擬籌碼需要儲值嗎？如何免費補充？
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#casinoFaqAccordion">
+                  <div class="accordion-body text-secondary">
+                    完全免費且無需任何真實付款！本網站為純前端教學展示作品，初次開啟即贈送 <strong>10,000 虛擬籌碼</strong>。若籌碼不足，隨時點擊導覽列右上角的「錢包」開啟側邊面板（Offcanvas），即可免費領取 <strong>+2,000 虛擬籌碼</strong> 或輸入優惠代碼加碼。
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    <i class="bi bi-shield-check text-gold me-2"></i>試玩室的拉霸機與輪盤如何決定開獎結果？
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#casinoFaqAccordion">
+                  <div class="accordion-body text-secondary">
+                    所有迷你試玩遊戲皆在您的瀏覽器本地端透過 JavaScript 隨機數產生器（模擬 RNG）即時運算開獎結果，並將您的籌碼餘額、VIP 經驗值與最近 10 筆遊玩紀錄自動保存於瀏覽器的 <code>localStorage</code>。
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    <i class="bi bi-bootstrap-fill text-gold me-2"></i>本網站運用了哪些 Bootstrap 5 元件？
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#casinoFaqAccordion">
+                  <div class="accordion-body text-secondary">
+                    本專案完整結合了 20 種 Bootstrap 5.3 核心元件與工具，包括：深色主題 <code>data-bs-theme="dark"</code>、RWD Grid、Sticky Navbar、Dropdown、Dismissible Alert、Carousel、Breadcrumb、Nav Pills/Tabs、Cards、Ratio、Badges、Pagination、Responsive Table、Progress Bar、Accordion、Modal、Offcanvas、Toast、Tooltip、Popover、Floating Labels 表單驗證與 Spinners。
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    <i class="bi bi-exclamation-triangle-fill text-gold me-2"></i>理性娛樂與 18+ 聲明
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#casinoFaqAccordion">
+                  <div class="accordion-body text-secondary">
+                    本站僅作為前端 UI/UX 設計與 Bootstrap 5 課程實作展示之用，嚴禁任何真實金錢交易，亦不提供任何現金兌換功能。請遵守當地法令規範並保持健康理性之娛樂態度。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="footer-casino pt-5 pb-4 border-top border-gold-subtle">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-emblem d-inline-flex align-items-center justify-content-center rounded-circle">
+              <i class="bi bi-gem"></i>
+            </span>
+            <span class="font-display fw-bold text-gold-gradient fs-5">ROYAL CROWN</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            以 Bootstrap 5.3 打造的奢華暗黑風線上娛樂城前端展示網站，結合響應式佈局與虛擬籌碼互動體驗。
+          </p>
+          <div class="d-flex gap-2">
+            <span class="badge text-bg-danger px-2 py-1">18+ ONLY</span>
+            <span class="badge bg-dark border border-gold-subtle text-gold px-2 py-1">PURE FRONT-END DEMO</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-gold fw-bold mb-3">快速導覽</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#lobby" class="footer-link">遊戲大廳</a></li>
+            <li><a href="#winners" class="footer-link">即時大獎</a></li>
+            <li><a href="#promotions" class="footer-link">優惠活動</a></li>
+            <li><a href="#vip" class="footer-link">VIP 俱樂部</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-gold fw-bold mb-3">熱門試玩</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#lobby" class="footer-link" data-category-jump="slots">電子老虎機 Slots</a></li>
+            <li><a href="#lobby" class="footer-link" data-category-jump="live">真人荷官 Live</a></li>
+            <li><a href="#lobby" class="footer-link" data-category-jump="table">桌面撲克 Table</a></li>
+            <li><a href="#lobby" class="footer-link" data-category-jump="sports">體育電競 Sports</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-gold fw-bold mb-3">展示安全徽章（示意）</h6>
+          <div class="d-flex flex-wrap gap-2 text-secondary fs-4">
+            <span class="badge bg-dark border border-secondary-subtle text-secondary py-2 px-3 small"><i class="bi bi-shield-lock-fill me-1 text-gold"></i>SSL 256-bit</span>
+            <span class="badge bg-dark border border-secondary-subtle text-secondary py-2 px-3 small"><i class="bi bi-cpu-fill me-1 text-gold"></i>RNG 模擬</span>
+            <span class="badge bg-dark border border-secondary-subtle text-secondary py-2 px-3 small"><i class="bi bi-bootstrap-fill me-1 text-gold"></i>Bootstrap 5.3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-secondary gap-2">
+        <span>&copy; 2026 ROYAL CROWN 皇家皇冠娛樂城前端教學展示作品. All rights reserved.</span>
+        <a href="#top" class="btn btn-sm btn-outline-gold rounded-pill px-3">
+          <i class="bi bi-arrow-up"></i> 回到頂部
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & OFFCANVAS ==================== -->
+
+  <!-- Modal 1: Login / Register Modal (Nav Tabs + Floating Labels + Constraint Validation) -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-casino">
+        <div class="modal-header border-gold-subtle">
+          <h5 class="modal-title font-display text-gold fw-bold" id="authModalLabel">
+            <i class="bi bi-gem me-2"></i>ROYAL CROWN 會員中心
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body p-4">
+          <ul class="nav nav-tabs nav-tabs-casino nav-fill mb-4" id="authTabList" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#loginPane" type="button" role="tab" aria-controls="loginPane" aria-selected="true">會員登入</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#registerPane" type="button" role="tab" aria-controls="registerPane" aria-selected="false">免費註冊</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Login Form -->
+            <div class="tab-pane fade show active" id="loginPane" role="tabpanel" aria-labelledby="login-tab">
+              <form id="loginForm" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control bg-dark-card border-gold-subtle" id="loginUsername" placeholder="會員帳號" required minlength="3">
+                  <label for="loginUsername">會員帳號 / 暱稱</label>
+                  <div class="invalid-feedback">請輸入至少 3 個字元的帳號名稱。</div>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="password" class="form-control bg-dark-card border-gold-subtle" id="loginPassword" placeholder="密碼" required minlength="6">
+                  <label for="loginPassword">密碼</label>
+                  <div class="invalid-feedback">請輸入至少 6 位數密碼。</div>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                  <label class="form-check-label small text-secondary" for="rememberMe">保持本機模擬登入狀態</label>
+                </div>
+                <button type="submit" class="btn btn-gold w-100 py-2 fw-bold">立即登入</button>
+              </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="tab-pane fade" id="registerPane" role="tabpanel" aria-labelledby="register-tab">
+              <form id="registerForm" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control bg-dark-card border-gold-subtle" id="regUsername" placeholder="建立帳號" required minlength="3">
+                  <label for="regUsername">建立會員暱稱</label>
+                  <div class="invalid-feedback">請輸入至少 3 個字元的暱稱。</div>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="email" class="form-control bg-dark-card border-gold-subtle" id="regEmail" placeholder="name@example.com" required>
+                  <label for="regEmail">電子信箱</label>
+                  <div class="invalid-feedback">請輸入有效的 Email 格式。</div>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="password" class="form-control bg-dark-card border-gold-subtle" id="regPassword" placeholder="設定密碼" required minlength="6">
+                  <label for="regPassword">設定密碼（至少 6 碼）</label>
+                  <div class="invalid-feedback">密碼長度需至少 6 個字元。</div>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="regAgeCheck" required>
+                  <label class="form-check-label small text-secondary" for="regAgeCheck">
+                    我已年滿 18 歲並瞭解本站為純前端虛擬籌碼展示網站。
+                  </label>
+                  <div class="invalid-feedback">請先勾選確認年齡與展示聲明。</div>
+                </div>
+                <button type="submit" class="btn btn-gold w-100 py-2 fw-bold">完成註冊並領取 +3,000 迎新禮</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Interactive Mini Casino Playroom (Royal Slot + Lucky Roulette + Spinners) -->
+  <div class="modal fade" id="gamePlayModal" tabindex="-1" aria-labelledby="gamePlayModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-casino">
+        <div class="modal-header border-gold-subtle">
+          <div>
+            <span class="badge bg-gold text-dark me-2">VIRTUAL DEMO</span>
+            <h5 class="modal-title d-inline fw-bold text-gold" id="gamePlayModalLabel">皇家互動試玩室</h5>
+          </div>
+          <div class="d-flex align-items-center gap-3 ms-auto">
+            <span class="small text-secondary">目前餘額：<strong class="text-warning tabular-nums fs-6" id="modalBalance">10,000</strong></span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+          </div>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Mode Tabs inside Play Modal -->
+          <ul class="nav nav-pills nav-pills-casino nav-fill mb-4" id="miniGameTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="slotModeTab" data-bs-toggle="pill" data-bs-target="#slotGamePane" type="button" role="tab">
+                <i class="bi bi-7-square-fill me-1"></i>豪華 3 軸拉霸機
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="rouletteModeTab" data-bs-toggle="pill" data-bs-target="#rouletteGamePane" type="button" role="tab">
+                <i class="bi bi-record-circle-fill me-1"></i>幸運紅黑輪盤
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Mini-Game 1: Royal 3-Reel Slot Machine -->
+            <div class="tab-pane fade show active" id="slotGamePane" role="tabpanel">
+              <div class="slot-machine-frame p-4 rounded-4 text-center mb-3">
+                <div class="small text-gold mb-2 fw-bold tracking-wide" id="slotGameTitle">皇家黃金拉霸 ROYAL 777</div>
+                <div class="row g-3 justify-content-center my-2">
+                  <div class="col-4">
+                    <div class="slot-reel d-flex align-items-center justify-content-center rounded-3" id="reel0">👑</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="slot-reel d-flex align-items-center justify-content-center rounded-3" id="reel1">💎</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="slot-reel d-flex align-items-center justify-content-center rounded-3" id="reel2">7️⃣</div>
+                  </div>
+                </div>
+                <div class="mt-3 small" id="slotResultBanner">
+                  <span class="text-secondary">選擇下注籌碼並點擊「立即旋轉」試試手氣！</span>
+                </div>
+              </div>
+
+              <!-- Bet Selector & Spin Button -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="btn-group" role="group" aria-label="拉霸下注金額">
+                  <input type="radio" class="btn-check" name="slotBet" id="slotBet100" value="100" checked>
+                  <label class="btn btn-outline-gold" for="slotBet100">100</label>
+                  <input type="radio" class="btn-check" name="slotBet" id="slotBet500" value="500">
+                  <label class="btn btn-outline-gold" for="slotBet500">500</label>
+                  <input type="radio" class="btn-check" name="slotBet" id="slotBet1000" value="1000">
+                  <label class="btn btn-outline-gold" for="slotBet1000">1,000</label>
+                </div>
+
+                <button type="button" class="btn btn-gold btn-lg px-5 fw-bold shadow-gold" id="spinSlotBtn">
+                  <span class="spinner-border spinner-border-sm me-2 d-none" id="slotSpinner" role="status" aria-hidden="true"></span>
+                  <span id="slotBtnText"><i class="bi bi-play-fill me-1"></i>立即旋轉 SPIN</span>
+                </button>
+              </div>
+
+              <div class="mt-3 pt-3 border-top border-secondary-subtle d-flex flex-wrap justify-content-between small text-secondary gap-2">
+                <span>👑👑👑 = <strong class="text-gold">25x</strong></span>
+                <span>💎💎💎 = <strong class="text-info">15x</strong></span>
+                <span>7️⃣7️⃣7️⃣ = <strong class="text-warning">10x</strong></span>
+                <span>任意三連 = <strong class="text-light">5x</strong></span>
+                <span>任意兩連 = <strong class="text-success">1.8x</strong></span>
+              </div>
+            </div>
+
+            <!-- Mini-Game 2: Lucky Red/Black/Green Roulette -->
+            <div class="tab-pane fade" id="rouletteGamePane" role="tabpanel">
+              <div class="slot-machine-frame p-4 rounded-4 text-center mb-3">
+                <div class="small text-gold mb-2 fw-bold tracking-wide">歐洲幸運輪盤 LUCKY ROULETTE</div>
+                <div class="roulette-display mx-auto my-3 d-flex flex-column align-items-center justify-content-center rounded-circle" id="rouletteWheelBadge">
+                  <span class="fs-1 fw-bold font-display tabular-nums" id="rouletteNumber">0</span>
+                  <small id="rouletteColorLabel" class="text-uppercase">準備開獎</small>
+                </div>
+                <div class="small" id="rouletteResultBanner">
+                  <span class="text-secondary">選擇押注顏色（紅 2x / 黑 2x / 幸運綠0 14x）開始轉動！</span>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="roulettePick" id="pickRed" value="red" checked>
+                  <label class="btn btn-outline-danger w-100 py-2 fw-bold" for="pickRed">紅 RED (2x)</label>
+                </div>
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="roulettePick" id="pickGreen" value="green">
+                  <label class="btn btn-outline-success w-100 py-2 fw-bold" for="pickGreen">綠 0 (14x)</label>
+                </div>
+                <div class="col-4">
+                  <input type="radio" class="btn-check" name="roulettePick" id="pickBlack" value="black">
+                  <label class="btn btn-outline-light w-100 py-2 fw-bold" for="pickBlack">黑 BLACK (2x)</label>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="btn-group" role="group" aria-label="輪盤下注金額">
+                  <input type="radio" class="btn-check" name="rouletteBet" id="rBet200" value="200" checked>
+                  <label class="btn btn-outline-gold" for="rBet200">200</label>
+                  <input type="radio" class="btn-check" name="rouletteBet" id="rBet500" value="500">
+                  <label class="btn btn-outline-gold" for="rBet500">500</label>
+                  <input type="radio" class="btn-check" name="rouletteBet" id="rBet1000" value="1000">
+                  <label class="btn btn-outline-gold" for="rBet1000">1,000</label>
+                </div>
+
+                <button type="button" class="btn btn-gold btn-lg px-5 fw-bold shadow-gold" id="spinRouletteBtn">
+                  <span class="spinner-border spinner-border-sm me-2 d-none" id="rouletteSpinner" role="status" aria-hidden="true"></span>
+                  <span id="rouletteBtnText"><i class="bi bi-arrow-repeat me-1"></i>開始轉盤</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Promotion Detail Modal -->
+  <div class="modal fade" id="promoModal" tabindex="-1" aria-labelledby="promoModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-casino">
+        <div class="modal-header border-gold-subtle">
+          <h5 class="modal-title fw-bold text-gold" id="promoModalTitle">優惠活動詳情</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="text-center p-3 rounded-3 bg-dark-card border border-gold-subtle mb-3">
+            <span class="small text-secondary d-block">活動加碼虛擬籌碼</span>
+            <span class="display-6 fw-bold font-display text-gold-gradient" id="promoModalBonus">+5,000</span>
+          </div>
+          <p class="text-secondary" id="promoModalDesc"></p>
+          <div class="d-flex align-items-center justify-content-between p-2 px-3 rounded-2 promo-code-box">
+            <span class="small text-secondary">專屬代碼：<strong class="text-gold fs-6" id="promoModalCode">ROYAL2026</strong></span>
+            <button type="button" class="btn btn-sm btn-gold fw-bold" id="promoModalClaimBtn">立即兌換入帳</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas: Virtual Wallet & Play History -->
+  <div class="offcanvas offcanvas-end offcanvas-casino" tabindex="-1" id="walletOffcanvas" aria-labelledby="walletOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-gold-subtle">
+      <h5 class="offcanvas-title fw-bold text-gold" id="walletOffcanvasLabel">
+        <i class="bi bi-wallet2 me-2"></i>我的虛擬錢包
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="關閉"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-4">
+      <!-- Balance Card -->
+      <div class="p-3 rounded-3 bg-dark-card border border-gold-subtle text-center">
+        <span class="small text-secondary">可用虛擬籌碼</span>
+        <div class="font-display display-6 fw-bold text-gold-gradient tabular-nums my-1" id="walletBalance">10,000</div>
+        <div class="d-flex justify-content-center gap-2 mt-3">
+          <button type="button" class="btn btn-gold btn-sm fw-bold flex-grow-1" id="claimFreeChipsBtn">
+            <i class="bi bi-plus-circle-fill me-1"></i>領取免費 +2,000
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="resetWalletBtn" title="重置測試籌碼">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Redeem Promo Code Input Group -->
+      <div>
+        <label for="promoCodeInput" class="form-label small text-gold fw-bold">兌換虛擬優惠代碼</label>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control bg-dark-card border-gold-subtle text-uppercase" id="promoCodeInput" placeholder="輸入 ROYAL2026 / VIP8888">
+          <button class="btn btn-outline-gold" type="button" id="redeemPromoBtn">兌換</button>
+        </div>
+        <div class="form-text text-secondary" style="font-size: 0.75rem;">可用代碼：ROYAL2026、DAILY2000、VIP8888</div>
+      </div>
+
+      <!-- Mini VIP Progress inside Wallet -->
+      <div class="p-3 rounded-3 bg-dark-card border border-secondary-subtle">
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="text-gold fw-bold" id="walletVipTier">青銅會員</span>
+          <span class="text-secondary tabular-nums" id="walletVipPct">22%</span>
+        </div>
+        <div class="progress bg-black" style="height: 8px;">
+          <div class="progress-bar bg-gold-bar" id="walletVipBar" style="width: 22%;"></div>
+        </div>
+      </div>
+
+      <!-- Recent History -->
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0 small text-uppercase text-secondary">最近籌碼異動紀錄</h6>
+          <span class="badge bg-dark-subtle text-secondary" id="historyCountBadge">0 筆</span>
+        </div>
+        <ul class="list-group list-group-flush small" id="walletHistoryList">
+          <li class="list-group-item bg-transparent text-secondary text-center py-4 border-secondary-subtle">
+            尚無遊玩或兌換紀錄，快去試玩一局吧！
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container (Fixed Bottom Right) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3" id="toastContainer"></div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- App Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

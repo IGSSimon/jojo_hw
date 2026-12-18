@@ -1,0 +1,494 @@
+/* ==========================================================================
+   ROYAL CROWN 皇家皇冠娛樂城 - Luxury Dark Gold Casino Theme (Bootstrap 5.3)
+   ========================================================================== */
+
+:root {
+  --casino-bg: #080b14;
+  --casino-bg-alt: #0d1220;
+  --casino-card: #131a2b;
+  --casino-card-hover: #182138;
+  --casino-gold: #d4af37;
+  --casino-gold-bright: #f7d774;
+  --casino-gold-deep: #9f7918;
+  --casino-gold-border: rgba(212, 175, 55, 0.28);
+  --casino-emerald: #0f5132;
+  --casino-crimson: #e63946;
+
+  /* Override Bootstrap 5.3 dark theme tokens */
+  --bs-body-bg: var(--casino-bg);
+  --bs-body-color: #f1f3f8;
+  --bs-font-sans-serif: 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-link-color: var(--casino-gold-bright);
+  --bs-link-hover-color: #fff3c4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--casino-bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 25%, rgba(15, 81, 50, 0.1), transparent 36%);
+  overflow-x: hidden;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.tracking-wide {
+  letter-spacing: 0.08em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-gold {
+  color: var(--casino-gold-bright) !important;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff1b8 0%, #f5cf60 45%, #c7931b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Surface & Border Helpers */
+.bg-dark-card {
+  background-color: var(--casino-card) !important;
+}
+
+.bg-section-alt {
+  background-color: var(--casino-bg-alt);
+}
+
+.bg-gold {
+  background: linear-gradient(135deg, #f7d774, #c9961d) !important;
+}
+
+.bg-gold-bar {
+  background: linear-gradient(90deg, #b88414, #f7d774, #d4af37) !important;
+}
+
+.border-gold-subtle {
+  border-color: var(--casino-gold-border) !important;
+}
+
+.border-gold {
+  border-color: var(--casino-gold) !important;
+}
+
+.badge-gold-soft {
+  background-color: rgba(212, 175, 55, 0.14);
+  color: var(--casino-gold-bright);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* Top Disclaimer Alert */
+.alert-casino-banner {
+  background: linear-gradient(90deg, #16101c 0%, #231826 50%, #16101c 100%);
+  color: #e2e6f0;
+}
+
+/* Navbar */
+.navbar-casino {
+  background: rgba(8, 11, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--casino-gold-border);
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #f7d774, #9f7918);
+  color: #0b0e17;
+  font-size: 1.15rem;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+}
+
+.navbar-casino .nav-link {
+  color: #cbd5e1;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-casino .nav-link:hover,
+.navbar-casino .nav-link.active {
+  color: var(--casino-gold-bright);
+}
+
+.dropdown-menu-casino {
+  background-color: #101626;
+  border: 1px solid var(--casino-gold-border);
+}
+
+.dropdown-menu-casino .dropdown-item {
+  color: #e2e8f0;
+}
+
+.dropdown-menu-casino .dropdown-item:hover {
+  background-color: rgba(212, 175, 55, 0.14);
+  color: var(--casino-gold-bright);
+}
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #f7d774 0%, #d4af37 55%, #b58516 100%);
+  border: 1px solid #f7d774;
+  color: #0c0f17;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  color: #080b14;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+}
+
+.btn-outline-gold {
+  color: var(--casino-gold-bright);
+  border: 1px solid var(--casino-gold);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-gold:hover,
+.btn-check:checked + .btn-outline-gold {
+  background: linear-gradient(135deg, #f7d774, #c9961d);
+  color: #0a0d16;
+  border-color: #f7d774;
+}
+
+.btn-wallet-pill {
+  background: rgba(19, 26, 43, 0.92);
+  border: 1px solid var(--casino-gold-border);
+  border-radius: 999px;
+  color: #fff;
+  padding: 0.32rem 0.5rem 0.32rem 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-wallet-pill:hover {
+  border-color: var(--casino-gold-bright);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
+  color: #fff;
+}
+
+.shadow-gold {
+  box-shadow: 0 6px 26px rgba(212, 175, 55, 0.28);
+}
+
+/* Hero Carousel */
+.hero-slide {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-color: #0b0f1b;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 20, 0.94) 0%,
+    rgba(8, 11, 20, 0.78) 48%,
+    rgba(8, 11, 20, 0.28) 100%
+  );
+}
+
+.min-hero-height {
+  min-height: 480px;
+}
+
+@media (max-width: 767.98px) {
+  .min-hero-height {
+    min-height: 390px;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 20, 0.82) 0%,
+      rgba(8, 11, 20, 0.92) 100%
+    );
+  }
+}
+
+.hero-carousel .carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--casino-gold-bright);
+}
+
+/* Jackpot Strip */
+.jackpot-strip {
+  background: linear-gradient(180deg, #0d1324 0%, #090d18 100%);
+}
+
+.jackpot-box {
+  background: rgba(19, 26, 43, 0.78);
+  border: 1px solid var(--casino-gold-border);
+  box-shadow: inset 0 1px 0 rgba(255, 241, 184, 0.08);
+}
+
+/* Game Lobby Pills & Pagination */
+.nav-pills-casino .nav-link {
+  color: #cbd5e1;
+  background-color: var(--casino-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-pills-casino .nav-link:hover {
+  border-color: var(--casino-gold);
+  color: var(--casino-gold-bright);
+}
+
+.nav-pills-casino .nav-link.active {
+  background: linear-gradient(135deg, #f7d774, #c9961d);
+  color: #0b0e17;
+  border-color: #f7d774;
+  font-weight: 700;
+}
+
+.pagination-casino .page-link {
+  background-color: var(--casino-card);
+  border-color: var(--casino-gold-border);
+  color: #e2e8f0;
+}
+
+.pagination-casino .page-link:hover {
+  background-color: rgba(212, 175, 55, 0.16);
+  color: var(--casino-gold-bright);
+}
+
+.pagination-casino .page-item.active .page-link {
+  background: linear-gradient(135deg, #f7d774, #c9961d);
+  border-color: #f7d774;
+  color: #0b0e17;
+  font-weight: 700;
+}
+
+/* Cards */
+.card-casino {
+  background-color: var(--casino-card);
+  border: 1px solid var(--casino-gold-border);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.game-card:hover,
+.promo-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--casino-gold-bright);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 175, 55, 0.18);
+}
+
+.game-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: calc(1rem - 1px);
+  border-top-right-radius: calc(1rem - 1px);
+}
+
+.game-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-card-img-wrap img {
+  transform: scale(1.07);
+}
+
+.game-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.game-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(8, 11, 20, 0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.game-card:hover .game-play-overlay {
+  opacity: 1;
+}
+
+/* Promotions */
+.promo-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid var(--casino-gold-border);
+  color: var(--casino-gold-bright);
+  font-size: 1.4rem;
+}
+
+.promo-code-box {
+  background: rgba(8, 11, 20, 0.7);
+  border: 1px dashed var(--casino-gold);
+}
+
+/* Accordion */
+.accordion-casino .accordion-item {
+  background-color: var(--casino-card);
+  border: 1px solid var(--casino-gold-border);
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+}
+
+.accordion-casino .accordion-button {
+  background-color: var(--casino-card);
+  color: #f8fafc;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.accordion-casino .accordion-button:not(.collapsed) {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--casino-gold-bright);
+}
+
+/* Modals & Offcanvas */
+.modal-casino,
+.offcanvas-casino {
+  background-color: #0e1424;
+  border: 1px solid var(--casino-gold-border);
+}
+
+.nav-tabs-casino {
+  border-bottom-color: var(--casino-gold-border);
+}
+
+.nav-tabs-casino .nav-link {
+  color: #94a3b8;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-tabs-casino .nav-link.active {
+  background-color: transparent;
+  color: var(--casino-gold-bright);
+  border-bottom: 2px solid var(--casino-gold-bright);
+  font-weight: 700;
+}
+
+/* Mini-Games: Slot Machine & Roulette */
+.slot-machine-frame {
+  background: radial-gradient(circle at top, #1d2642 0%, #0a0e19 80%);
+  border: 2px solid var(--casino-gold);
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.16);
+}
+
+.slot-reel {
+  height: 112px;
+  font-size: 3.2rem;
+  background: linear-gradient(180deg, #090d17 0%, #19223a 50%, #090d17 100%);
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.8);
+  transition: transform 0.15s ease, border-color 0.25s ease;
+  user-select: none;
+}
+
+.slot-reel.spinning {
+  animation: reelPulse 0.18s linear infinite;
+  border-color: var(--casino-gold-bright);
+}
+
+.slot-reel.win-glow {
+  border-color: #ffe680;
+  box-shadow: 0 0 22px rgba(247, 215, 116, 0.7), inset 0 0 18px rgba(247, 215, 116, 0.35);
+}
+
+@keyframes reelPulse {
+  0% { transform: translateY(-3px) scale(0.98); }
+  50% { transform: translateY(3px) scale(1.02); }
+  100% { transform: translateY(-3px) scale(0.98); }
+}
+
+.roulette-display {
+  width: 132px;
+  height: 132px;
+  border: 5px solid var(--casino-gold);
+  background: #141c30;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.3), inset 0 0 18px rgba(0, 0, 0, 0.7);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.roulette-display.roulette-red {
+  background: radial-gradient(circle, #dc2626 0%, #7f1d1d 100%);
+}
+
+.roulette-display.roulette-black {
+  background: radial-gradient(circle, #27272a 0%, #09090b 100%);
+}
+
+.roulette-display.roulette-green {
+  background: radial-gradient(circle, #16a34a 0%, #064e3b 100%);
+}
+
+.roulette-display.spinning {
+  animation: spinWheel 0.35s linear infinite;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Footer */
+.footer-casino {
+  background-color: #060911;
+}
+
+.footer-link {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--casino-gold-bright);
+}
+
+/* Table row flash for new winners */
+@keyframes rowHighlight {
+  0% { background-color: rgba(212, 175, 55, 0.28); }
+  100% { background-color: transparent; }
+}
+
+.winner-row-new {
+  animation: rowHighlight 1.6s ease-out;
+}
